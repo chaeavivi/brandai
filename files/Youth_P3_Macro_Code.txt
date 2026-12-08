@@ -30,9 +30,14 @@ Public Sub M1_FormatReport()
     ws.Range("F2:H" & lastRow).NumberFormat = "#,##0"        ' 수량·단가·금액
     ws.Columns("A:J").AutoFit                                ' 열 너비 맞추기
 
-    ActiveWindow.FreezePanes = False                         ' 1행 틀 고정
-    ws.Range("A2").Select
-    ActiveWindow.FreezePanes = True
+    With ActiveWindow                                        ' 1행 틀 고정
+        .FreezePanes = False
+        .ScrollRow = 1
+        .ScrollColumn = 1
+        .SplitColumn = 0
+        .SplitRow = 1
+        .FreezePanes = True
+    End With
 
     MsgBox "서식 정리 완료 (" & (lastRow - 1) & "줄)", vbInformation, "M1"
 End Sub
