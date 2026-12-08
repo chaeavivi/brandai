@@ -30,8 +30,8 @@ h2{font-size:24px;margin:8px 0 6px;color:var(--navy);letter-spacing:-.01em}
 .lead{color:var(--muted);margin:0 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 16px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:28px}
-.rule{background:var(--gold-soft);border-radius:14px;padding:16px 18px;font-size:16px}
-.rule b{display:block;color:var(--gold);font-size:14px;margin-bottom:2px}
+.rule{background:#EAF5D3;border-radius:14px;padding:16px 18px;font-size:16px}
+.rule b{display:block;color:#3F7D20;font-size:14px;margin-bottom:2px}
 .progress{display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .bar{flex:1;height:10px;background:var(--line);border-radius:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
@@ -522,8 +522,10 @@ d2:{title:'2교시 · 반복 업무 자동화와 나만의 템플릿',date:'12/8
   ["③ 템플릿에 매크로 붙이기", "Claude", "내 엑셀 템플릿 구조야.\n[입력] 시트: 1행 머리글, 2행부터 자료, 열은 [A ○○ / B ○○ / C ○○ / D ○○ / E ○○]\n이 파일에서 매일 반복하는 일: [예: 상태가 \"완료\"인 줄을 [완료] 시트로 옮기기 / 이번 달 자료만 새 시트로 / 서식 정리]\n이 일을 하는 VBA 매크로를 만들어 줘. 초보자용 한국어 주석, 끝나면 몇 건 처리했는지 메시지.", "붙이고 → F5 → 버튼 연결 → .xlsm 저장까지 하면 완성입니다."],
   ["④ (시간 남으면) 사용 설명서", "ChatGPT", "내 템플릿 사용법을 처음 쓰는 동료용으로 5줄 설명서로 써 줘. 시트별로 무엇을 입력하고, 버튼은 언제 누르는지.\n\n[템플릿 구조와 매크로 설명 붙여넣기]", "[사용방법] 시트를 하나 만들어 붙여 두면 인수인계 문서가 됩니다."],
  ]},
-{n:'20:40',t:'마무리',g:'오늘 쓴 프롬프트를 다음에 다시 쓰기 좋게 정리합니다.',ps:[
-  ["오늘 정리", "Claude", "오늘 AI 수업에서 내가 써 본 프롬프트들이야. 다음에 다시 쓰기 좋게 [상황 / 프롬프트 / 바꿔 쓸 부분] 표로 정리해 줘.\n\n[오늘 쓴 프롬프트 붙여넣기]"],
+{n:'20:40',t:'마무리 · 메일 연결하고 후기 보내기',g:'AI에 Gmail을 연결해, AI가 쓴 메일이 내 메일함 임시보관함에 바로 들어가게 합니다. 오늘 마지막 자동화예요.',tip:'연결은 내 Google 계정으로 내가 직접 허용합니다. 수업이 끝나면 연결을 꺼도 됩니다(같은 설정 화면에서 해제).',ps:[
+  {"h": "Gmail 연결하기", "short": "메일 연결", "time": "2분", "g": "셋 중 하나만 하면 됩니다. Google로 로그인한 Gemini가 가장 빠릅니다.", "tip": ["Gemini: 설정 → 앱(확장 프로그램) → Google Workspace(Gmail) 켜기", "ChatGPT: 설정 → 앱(커넥터) → Gmail → 연결 → 내 Google 계정 허용", "Claude: 설정 → 커넥터 → Gmail → 연결 → 내 Google 계정 허용", "메뉴 이름은 화면에 따라 조금 다를 수 있어요. 안 보이면 다른 AI로 넘어갑니다."]},
+  ["후기 메일 임시저장", ["Gemini", "ChatGPT", "Claude"], "오늘 들은 AI 심화반 강의 후기 메일을 써서, 내 Gmail 임시보관함에 저장해 줘.\n\n받는 사람: 정민경 강사 <chaeahealingcenter@gmail.com>\n제목: [서울청년센터 중구 AI 심화반 1회차] 강의 후기 - [내 이름]\n\n본문에 넣을 내용\n1. 오늘 만든 결과물 (예: 매출 분석 보고, 수식, 매크로 버튼, 나만의 템플릿)\n2. 가장 도움이 된 것 1가지\n3. 내 업무나 준비 중인 일에 바로 써 볼 것 1가지\n4. 다음 회차에 바라는 점\n[내 소감 한두 줄]\n\n정중하게 8줄 이내. 받는 사람·제목·본문을 나눠서 먼저 보여 주고, 임시보관함에 저장해 줘.", "AI가 바로 저장하지 못하면, Gemini는 답변 아래 공유·내보내기 메뉴의 Gmail 초안으로 보내면 됩니다. Gmail 임시보관함에서 받는 사람이 맞는지 확인하고 [보내기]는 내가 직접 누릅니다."],
+  ["오늘 정리 (집에 가서)", "Claude", "오늘 AI 수업에서 내가 써 본 프롬프트들이야. 다음에 다시 쓰기 좋게 [상황 / 프롬프트 / 바꿔 쓸 부분] 표로 정리해 줘.\n\n[오늘 쓴 프롬프트 붙여넣기]"],
  ]},
 ]}
 };
