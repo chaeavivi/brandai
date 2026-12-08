@@ -1,0 +1,88 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>업무 자동화 워크시트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+@page{size:A4;margin:11mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","Noto Sans CJK KR",sans-serif;color:#1E2621;font-size:11.4pt;line-height:1.5;word-break:keep-all}
+.top{display:flex;gap:14px;align-items:flex-start;border-bottom:3px solid #1F5C43;padding-bottom:8px}
+.top .t{flex:1}
+.eb{font-size:9pt;color:#5E6A63}
+h1{margin:3px 0 4px;font-size:25pt;color:#1F5C43;letter-spacing:-.02em}
+.who{font-size:9.5pt;color:#5E6A63}
+.name{margin-top:6px;font-size:10pt}.name span{display:inline-block;border-bottom:1px solid #999;width:150px;margin-left:4px}
+.qr{text-align:center;font-size:8pt;color:#5E6A63}.qr img{width:34mm;height:34mm;display:block;margin:0 auto 2px}
+h2{font-size:12.5pt;margin:11px 0 5px;color:#1F5C43;display:flex;align-items:center;gap:6px}
+h2 b{background:#1F5C43;color:#fff;border-radius:5px;font-size:9pt;padding:1px 7px}
+.rules{display:flex;gap:6px}.rules div{flex:1;background:#FBF3E2;border-radius:7px;padding:7px 9px;font-size:10.2pt}.rules b{color:#B7862B}
+table{width:100%;border-collapse:collapse;font-size:10.4pt}
+td,th{border:1px solid #CFCAbd;padding:5.5px 7px;vertical-align:top}
+th{background:#E6F0EA;color:#1F5C43;text-align:left;font-weight:700}
+.tm{width:46px;font-weight:700;color:#1F5C43}.ck{width:24px;text-align:center}
+.box{display:inline-block;width:13px;height:13px;border:1.4px solid #1F5C43;border-radius:2px;vertical-align:-1px}
+.f4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.f4 div{border:1.5px solid #1F5C43;border-radius:7px;padding:4px 7px;height:62px;font-size:9.8pt;color:#5E6A63}
+.f4 div b{display:block;color:#1F5C43;font-size:10pt}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}
+.line{border-bottom:1px solid #B9B4A8;height:27px;font-size:10pt;padding-top:7px;color:#5E6A63;padding-top:4px}
+.step{display:flex;gap:7px;margin:7px 0;font-size:10.4pt}.step i{font-style:normal;background:#B7862B;color:#fff;border-radius:50%;width:17px;height:17px;display:grid;place-items:center;font-size:8.5pt;flex:none}
+.note{font-size:9.4pt;color:#5E6A63}
+.done{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:10.6pt}
+.foot{margin-top:14px;border-top:1px solid #E2DED3;padding-top:4px;font-size:8.2pt;color:#5E6A63;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="top">
+ <div class="t">
+  <div class="eb">서울청년센터 중구 · 청년 AI 역량강화 프로그램 · AI 심화반 1회차 · 12/8(화) 19:00~20:45</div>
+  <h1>AI로 끝내는 업무 자동화</h1>
+  <div class="who">엑셀 데이터 분석 · 수식·매크로 만들기 · 반복 업무 자동화 · 나만의 업무 템플릿</div>
+  <div class="name">이름<span></span> &nbsp; 오늘 만들 템플릿<span style="width:190px"></span></div>
+ </div>
+ <div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeAQAAAADlUEq3AAADBElEQVR4Xu1bbY6jMAy1B6T9SaU9wByF3mCPtFeDo8wN6M9KIK/87PDRHWkKM5FCZf9AgqA0xPGzn+2y0NMyvT39KhHFy2vJtxskXfohkYH8Mj+jVsY03oz5lhEzH1Y3SdeIymjKo9YuFR6mAZUuNLiVgk7dxMwXIurtUol0NDH1XKdnzBzA+CgFaXCWRg1R7sz8LkJ6W+ype1pK3Oev5PiabzC6Sqj9YKb2oyb+q6Ca5PjMX0nM/CN+sIMNDpWZn9/CQYYf/ETKOXU3Vql9jf37nVexqPpGjPM1CEKRPsUNzK0MIacIOASscSPBJo5jXT6DNbCEgFKYgE0AVDej+ZYRM3/DDzoLVHtTRg96CEOkZI3giMEHH6WQU6c5GQ1dYIMg8+JEYglszBDbQNGyURQ8fglD1QGaXWLAMLaQUxfLeITclIShBmGo8sFhYr42d2RiVCqJWLRcFLW8qOdAPZW9RKXIdiPEibxoqShqNqiC+MUQUynFDKAYDT9YpgbNp/A1qdG05TnuaUZRq0KFAzoc8+fbOoNIw0lDTLuoMzR6iOgmqkv/Sz6l7JrZOYQBKCj8zCtQm4Aagw9+Jrv2Od/LKeuyUh7ooZOLJdEdfrBQP5hQ1CoSYIFL5wVSaym6iRp9qZFMz7+Eeo1atCqImMZ1KcoHtWYYfLBgFK2JmoG4HX6PCDyFbqS3Uy10uxC3MjEohvR/MoJ5Pjfx8jPP6U9PvaxgcynuesI0smplsgn3dKAPXhq0+iCoPpSXSvYvf57P+IErG1zHnValWFpFLed2xg98+TVvavTJEFNd12PRudb78rtxxg/c9GwbiiZuvwHQ4IOl8sG3xBzGubu3ti4LZu07tKyaUYpTHtEzmtWuNW9zMmhtmtOkFs6kIDX8YKmMfi3aa39R8zOWv+TXtOXwsu9s7DpI8fLhqsfGBq3j12sTziYss23GGft8eJ/zbd32v0teU/LgM3UgRp9MyVm1dSzqhSXvb0JU6g3Artp8BylmPmzdlvR8TuI/vMf3Od8R/QdTBI+Jt+hq5QAAAABJRU5ErkJggg==" alt="실습 허브 QR">실습 허브 · 파일·프롬프트</div>
+</div>
+
+<h2><b>약속</b>시작 전에</h2>
+<div class="rules"><div><b>①</b> 회사 실제 고객·매출 파일은 AI에 올리지 않는다</div><div><b>②</b> AI 답은 초안. 숫자는 내 엑셀에서 확인</div><div><b>③</b> 한 AI가 막히면 다른 AI로</div></div>
+
+<h2><b>공식</b>엑셀 프롬프트 4요소 — AI는 내 엑셀을 못 본다</h2>
+<div class="f4">
+ <div><b>무엇을</b>예) 월별 매출 합계</div>
+ <div><b>어디서</b>예) [주문내역] B2:B201 날짜, H열 금액</div>
+ <div><b>어디에</b>예) [요약] B3, 아래로 끌어 B7까지</div>
+ <div><b>어떻게</b>예) 수식 + 넣는 순서, 쉼표 서식</div>
+</div>
+
+<h2><b>진도</b>오늘 순서 · 끝나면 체크</h2>
+<table>
+<tr><th class="tm">시간</th><th>실습</th><th style="width:42%">확인할 것 · 정답</th><th class="ck">✔</th></tr>
+<tr><td class="tm">19:00</td><td>내 사진으로 증명사진 (ChatGPT)</td><td>본인 사진만 · 얼굴 그대로인지</td><td class="ck"><span class="box"></span></td></tr>
+<tr><td class="tm">19:07</td><td>네이버 AI로 장소·정책·트렌드 검색</td><td>출처 링크 눌러 날짜 확인</td><td class="ck"><span class="box"></span></td></tr>
+<tr><td class="tm">19:15</td><td>파일 ① 올려서 분석 → 그래프 → 보고 3줄 → 피벗 검증</td><td>이상값 3건 찾기 (대량주문 1 · 반품 2)</td><td class="ck"><span class="box"></span></td></tr>
+<tr><td class="tm">19:30</td><td>수식 받기: 월별·채널별 합계, 명단 정리, XLOOKUP</td><td>10월 매출 2,495,500 · 중복 10줄</td><td class="ck"><span class="box"></span></td></tr>
+<tr><td class="tm">20:00</td><td>매크로 샘플 M1~M3 → AI로 M4 만들기 → 버튼 연결</td><td>[비회원] 24건 · .xlsm으로 저장</td><td class="ck"><span class="box"></span></td></tr>
+<tr><td class="tm">20:20</td><td>나만의 업무 템플릿 (아래 설계 칸 먼저)</td><td>입력하면 요약이 바뀌는지 · 버튼 동작</td><td class="ck"><span class="box"></span></td></tr>
+</table>
+
+<div class="two">
+ <div>
+  <h2><b>설계</b>나만의 업무 템플릿</h2>
+  <div class="line">내 직무 / 상황 :</div>
+  <div class="line">매번 반복하는 일 :</div>
+  <div class="line">[입력] 시트 열 :</div>
+  <div class="line">자동으로 계산할 것 :</div>
+  <div class="line">매크로 버튼이 할 일 :</div>
+  <p class="note">예) 콘텐츠 캘린더 · 고객 관리 · 취업 지원 현황 · 프리랜서 정산 · 행사 참가자 · 재고</p>
+ </div>
+ <div>
+  <h2><b>매크로</b>붙이는 4단계</h2>
+  <div class="step"><i>1</i><span><b>Alt + F11</b> → [삽입] → [모듈]</span></div>
+  <div class="step"><i>2</i><span>AI가 준 코드 <b>Sub ~ End Sub</b> 통째로 붙여넣기</span></div>
+  <div class="step"><i>3</i><span>코드 안 클릭 → <b>F5</b> (또는 엑셀에서 Alt + F8)</span></div>
+  <div class="step"><i>4</i><span>[다른 이름으로 저장] → <b>.xlsm</b> (매크로 사용 통합 문서)</span></div>
+  <p class="note">오류 창이 뜨면 → 메시지와 노란 줄을 그대로 AI에게 "이 오류 고쳐 줘" · 버튼: [삽입]→[도형]→우클릭 [매크로 지정]</p>
+ </div>
+</div>
+
+<h2><b>결과물</b>오늘 들고 가는 것</h2>
+<div class="done"><span><span class="box"></span> 증명사진</span><span><span class="box"></span> 분석 보고 3줄</span><span><span class="box"></span> 내가 넣은 수식 1개 이상</span><span><span class="box"></span> 매크로 버튼</span><span><span class="box"></span> 나만의 템플릿 .xlsm</span></div>
+
+<div class="foot"><span>chaeavivi.github.io/brandai/youth-hub.html</span><span>한국AI평생교육협회 · 강사 정민경 · chaeahealingcenter@gmail.com</span></div>
+</body></html>
