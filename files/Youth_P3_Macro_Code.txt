@@ -1,0 +1,139 @@
+﻿==============================================================
+ 2교시 · 반복 업무 자동화 · 매크로 샘플 코드 (청년 AI 심화반 1회차)
+ - 실습 파일: Youth_P3_Macro_Practice.xlsx
+ - 붙이는 법: Alt + F11 → [삽입] → [모듈] → 아래 Sub ~ End Sub 하나를 통째로 붙여넣기
+             → 코드 안을 클릭 → F5 (실행) → 엑셀로 돌아와 결과 확인
+ - 저장: [다른 이름으로 저장] → 형식 "Excel 매크로 사용 통합 문서(*.xlsm)"
+ - 매크로는 Ctrl + Z로 되돌릴 수 없습니다. 연습은 실습 파일에서만 하세요.
+==============================================================
+
+'--------------------------------------------------------------
+' M1 · 보고서 서식 한 번에 정리
+'  [주문내역] 머리글 색·굵게, 날짜·금액 서식, 열 너비, 틀 고정
+'--------------------------------------------------------------
+Public Sub M1_FormatReport()
+    Dim ws As Worksheet
+    Dim lastRow As Long
+
+    Set ws = ThisWorkbook.Sheets("주문내역")
+    ws.Activate
+    lastRow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row   ' 자료가 있는 마지막 줄
+
+    With ws.Range("A1:J1")                                ' 머리글 꾸미기
+        .Font.Bold = True
+        .Font.Color = RGB(255, 255, 255)
+        .Interior.Color = RGB(31, 92, 67)
+        .HorizontalAlignment = xlCenter
+    End With
+
+    ws.Range("B2:B" & lastRow).NumberFormat = "yyyy-mm-dd"   ' 주문일
+    ws.Range("F2:H" & lastRow).NumberFormat = "#,##0"        ' 수량·단가·금액
+    ws.Columns("A:J").AutoFit                                ' 열 너비 맞추기
+
+    ActiveWindow.FreezePanes = False                         ' 1행 틀 고정
+    ws.Range("A2").Select
+    ActiveWindow.FreezePanes = True
+
+    MsgBox "서식 정리 완료 (" & (lastRow - 1) & "줄)", vbInformation, "M1"
+End Sub
+
+'--------------------------------------------------------------
+' M2 · 채널별로 시트 나누기
+'  [주문내역] C열(채널) 값마다 시트를 만들어 그 줄만 복사
+'  같은 이름 시트가 있으면 지우고 새로 만듦
+'--------------------------------------------------------------
+Public Sub M2_SplitByChannel()
+    Dim ws As Worksheet, wsN As Worksheet
+    Dim chs As Variant
+    Dim i As Long, r As Long, lastRow As Long, outRow As Long
+    Dim msg As String
+
+    Set ws = ThisWorkbook.Sheets("주문내역")
+    lastRow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row
+    chs = Array("자사몰", "스마트스토어", "쿠팡", "오프라인")
+
+    Application.DisplayAlerts = False                    ' 시트 삭제 확인창 끄기
+    For i = LBound(chs) To UBound(chs)
+        On Error Resume Next                             ' 예전에 만든 시트가 있으면 지우기
+        ThisWorkbook.Sheets(CStr(chs(i))).Delete
+        On Error GoTo 0
+
+        Set wsN = ThisWorkbook.Sheets.Add(After:=ThisWorkbook.Sheets(ThisWorkbook.Sheets.Count))
+        wsN.Name = CStr(chs(i))
+        ws.Range("A1:J1").Copy wsN.Range("A1")           ' 머리글 복사
+        outRow = 2
+
+        For r = 2 To lastRow                             ' 한 줄씩 보면서
+            If ws.Cells(r, 3).Value = chs(i) Then        ' C열 채널이 같으면 복사
+                ws.Range("A" & r & ":J" & r).Copy wsN.Range("A" & outRow)
+                outRow = outRow + 1
+            End If
+        Next r
+
+        wsN.Columns("A:J").AutoFit
+        msg = msg & chs(i) & " " & (outRow - 2) & "건" & vbCrLf
+    Next i
+    Application.DisplayAlerts = True
+
+    ws.Activate
+    MsgBox msg, vbInformation, "M2 · 채널별 시트 나누기"
+End Sub
+
+'--------------------------------------------------------------
+' M3 · 큰 주문 강조
+'  [주문내역] H열(금액)이 50,000 이상인 줄을 노란색으로
+'--------------------------------------------------------------
+Public Sub M3_HighlightBig()
+    Dim ws As Worksheet
+    Dim r As Long, lastRow As Long, cnt As Long
+
+    Set ws = ThisWorkbook.Sheets("주문내역")
+    lastRow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row
+
+    For r = 2 To lastRow
+        If ws.Cells(r, 8).Value >= 50000 Then
+            ws.Range("A" & r & ":J" & r).Interior.Color = RGB(255, 242, 168)   ' 노란색
+            cnt = cnt + 1
+        Else
+            ws.Range("A" & r & ":J" & r).Interior.ColorIndex = xlNone          ' 색 없애기
+        End If
+    Next r
+
+    MsgBox "50,000원 이상 주문 " & cnt & "건을 표시했습니다.", vbInformation, "M3"
+End Sub
+
+'--------------------------------------------------------------
+' M4 · (AI로 만들기 정답) 비회원 주문만 모으기
+'  AI가 만든 코드가 안 될 때 이 코드를 써도 됩니다.
+'  [주문내역] J열(회원여부)이 "N"인 줄만 [비회원] 시트에
+'--------------------------------------------------------------
+Public Sub M4_NonMember()
+    Dim ws As Worksheet, wsN As Worksheet
+    Dim r As Long, lastRow As Long, outRow As Long
+
+    Set ws = ThisWorkbook.Sheets("주문내역")
+
+    On Error Resume Next                                 ' [비회원] 시트가 있는지 확인
+    Set wsN = ThisWorkbook.Sheets("비회원")
+    On Error GoTo 0
+    If wsN Is Nothing Then                               ' 없으면 새로 만들기
+        Set wsN = ThisWorkbook.Sheets.Add(After:=ThisWorkbook.Sheets(ThisWorkbook.Sheets.Count))
+        wsN.Name = "비회원"
+    Else                                                 ' 있으면 비우기
+        wsN.Cells.Clear
+    End If
+
+    ws.Range("A1:J1").Copy wsN.Range("A1")
+    outRow = 2
+    lastRow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row
+
+    For r = 2 To lastRow
+        If ws.Cells(r, 10).Value = "N" Then              ' J열이 N이면
+            ws.Range("A" & r & ":J" & r).Copy wsN.Range("A" & outRow)
+            outRow = outRow + 1
+        End If
+    Next r
+
+    wsN.Columns("A:J").AutoFit
+    MsgBox "비회원 주문 " & (outRow - 2) & "건을 [비회원] 시트에 모았습니다.", vbInformation, "M4"
+End Sub
