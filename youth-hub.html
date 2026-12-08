@@ -9,24 +9,24 @@
 <style>
 :root{
   --bg:#F7F5EF; --card:#FFFFFF; --ink:#1E2621; --muted:#5E6A63; --line:#E2DED3;
-  --green:#1F5C43; --green-soft:#E6F0EA; --gold:#B7862B; --gold-soft:#FBF3E2; --red:#B3261E;
+  --green:#1F5C43; --navy:#1B2A4A; --navy-soft:#E8EDF6; --green-soft:#E6F0EA; --gold:#B7862B; --gold-soft:#FBF3E2; --red:#B3261E;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 a{color:var(--green)}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-header{background:var(--green);color:#fff;padding:36px 0 0}
+header{background:var(--navy);color:#fff;padding:36px 0 0}
 header .eyebrow{font-size:14px;letter-spacing:.04em;opacity:.8}
 header h1{margin:6px 0 4px;font-size:clamp(26px,4.4vw,38px);line-height:1.25;letter-spacing:-.02em}
 header p{margin:0 0 22px;opacity:.9;font-size:16px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav button{flex:none;border:0;background:transparent;color:#fff;opacity:.75;font:inherit;font-size:16px;font-weight:600;padding:12px 18px;border-radius:12px 12px 0 0;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--bg);color:var(--green);opacity:1}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--navy);opacity:1}
 main{padding:28px 0 80px}
 .panel{display:none}.panel.on{display:block}
-h2{font-size:24px;margin:8px 0 6px;letter-spacing:-.01em}
+h2{font-size:24px;margin:8px 0 6px;color:var(--navy);letter-spacing:-.01em}
 .lead{color:var(--muted);margin:0 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 16px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:28px}
@@ -49,7 +49,7 @@ h2{font-size:24px;margin:8px 0 6px;letter-spacing:-.01em}
 .period{scroll-margin-top:20px}
 .period-head{display:flex;align-items:baseline;gap:12px;margin:28px 0 4px}
 .period-head .tag{background:var(--green);color:#fff;font-size:14px;font-weight:700;padding:3px 10px;border-radius:8px;flex:none}
-.period-head h3{margin:0;font-size:21px;letter-spacing:-.01em}
+.period-head h3{margin:0;font-size:21px;color:var(--navy);letter-spacing:-.01em}
 .period .goal{color:var(--muted);margin:0 0 12px;font-size:16px}
 .period-head .tag.bonus{background:var(--gold)}
 .sub{scroll-margin-top:20px;margin:26px 0 10px;padding-top:18px;border-top:1px dashed var(--line)}
@@ -157,6 +157,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
   .svc .btn,.svc label{margin-left:44px}
   .svc label{margin-left:0}
 }
+footer{background:var(--navy)!important;color:#fff!important}
 </style>
 </head>
 <body>
