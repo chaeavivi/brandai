@@ -59,6 +59,13 @@ button.primary{font:inherit;font-weight:700;border:0;border-radius:8px;padding:1
 .hands b{color:var(--accent)}
 footer{margin-top:24px;font-size:.78rem;color:var(--muted)}
 [hidden]{display:none!important}
+.send{display:grid;gap:10px}
+.send h3{margin:0;font-size:1.05rem}
+.send label{display:grid;gap:4px;font-size:.9rem;font-weight:700}
+.send input{font:inherit;font-weight:400;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--fg)}
+.send input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.smsg{margin:0;min-height:1.4em;font-size:.9rem;color:var(--accent);font-weight:700}
+.smsg.err{color:#b3261e}
 </style>
 </head>
 <body>
@@ -66,7 +73,7 @@ footer{margin-top:24px;font-size:.78rem;color:var(--muted)}
 <header>
   <div class="eyebrow">제천시종합자원봉사센터 · 오프닝 1분 진단</div>
   <h1>나는 AI를 얼마나 쓰고 있을까?</h1>
-  <p class="lead">8문항 · 1분. 솔직하게 고르면 됩니다. 점수는 어디에도 저장되지 않아요.</p>
+  <p class="lead">8문항 · 1분. 솔직하게 고르면 됩니다. 결과는 마지막에 [올리기]를 눌러야만 강사에게 전달돼요.</p>
 </header>
 
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -85,6 +92,14 @@ footer{margin-top:24px;font-size:.78rem;color:var(--muted)}
   <div class="level" id="level"></div>
   <div class="focus" id="focus"></div>
   <div class="hands" id="hands"></div>
+  <div class="send card" id="send">
+    <h3>결과를 실습 허브에 올리기</h3>
+    <p class="tip">강사가 반 전체 결과를 보고 오늘 진도를 맞춰요. 점수와 이름만 전달돼요.</p>
+    <label>이름 <input id="sName" autocomplete="name" maxlength="20" placeholder="예: 홍길동"></label>
+    <label>소속 팀 (선택) <input id="sOrg" maxlength="30" placeholder="예: 운영지원팀"></label>
+    <button class="primary" id="sBtn" type="button">결과 올리기</button>
+    <p class="smsg" id="sMsg" role="status"></p>
+  </div>
   <div class="bar">
     <button class="primary" id="again" type="button">다시 하기</button>
     <a class="tip" style="align-self:center" href="jecheon-hub.html#d1">실습 허브로 돌아가기 →</a>
@@ -145,6 +160,7 @@ function render(){
 function finish(){
   var s=ans.reduce(function(a,b){return a+b;},0);
   var lv=LV.filter(function(l){return s>=l.min&&s<=l.max;})[0];
+  window.SC_RESULT={score:s,level:lv.tag,answers:ans.slice()};
   bar.style.width='100%';
   document.getElementById('quiz').hidden=true; var r=document.getElementById('result'); r.hidden=false;
   var meter='<div class="meter">'+Array.from({length:24},function(_,k){return '<span class="'+(k<s?'on':'')+'"></span>';}).join('')+'</div>';
@@ -156,6 +172,29 @@ function finish(){
 document.getElementById('back').addEventListener('click',function(){if(i>0){i--;render();}});
 document.getElementById('again').addEventListener('click',function(){ans=[];i=0;document.getElementById('result').hidden=true;document.getElementById('quiz').hidden=false;render();});
 render();
+</script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const COURSE="jecheon-2026-12";
+const app=initializeApp({"apiKey": "AIzaSyDk5yBpOslL5o_CYMoDuGrOE0BX-fzvHCw", "authDomain": "gen-lang-client-0753069815.firebaseapp.com", "projectId": "gen-lang-client-0753069815", "storageBucket": "gen-lang-client-0753069815.firebasestorage.app", "messagingSenderId": "704587947766", "appId": "1:704587947766:web:4723c99ff242e1a74756d7"});
+const db=getFirestore(app,"ai-studio-05a2d50c-f519-4cba-99cc-ccdeda809ed7");
+const $=id=>document.getElementById(id);
+try{$("sName").value=localStorage.getItem("sc-name")||"";$("sOrg").value=localStorage.getItem("sc-org")||""}catch(e){}
+$("sBtn").addEventListener("click",async()=>{
+  const r=window.SC_RESULT, name=$("sName").value.trim(), org=$("sOrg").value.trim(), msg=$("sMsg");
+  msg.className="smsg";
+  if(!r){msg.textContent="진단을 먼저 끝내 주세요.";return}
+  if(!name){msg.className="smsg err";msg.textContent="이름을 적어 주세요.";$("sName").focus();return}
+  $("sBtn").disabled=true; msg.textContent="올리는 중…";
+  try{
+    await setDoc(doc(db,"selfcheck",COURSE+"_"+name),{course:COURSE,name,org,score:r.score,level:r.level,answers:r.answers,ts:new Date().toISOString(),at:serverTimestamp()});
+    try{localStorage.setItem("sc-name",name);localStorage.setItem("sc-org",org)}catch(e){}
+    msg.textContent="올렸어요. 다시 하면 새 결과로 바뀌어요.";
+  }catch(e){msg.className="smsg err";msg.textContent="올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.";console.error(e)}
+  $("sBtn").disabled=false;
+});
 </script>
 </body>
 </html>

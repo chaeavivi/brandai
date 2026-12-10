@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>1분 진단 결과 모아보기 · 강사용</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#1b2430;--muted:#5b6673;--line:#d9dee3;--navy:#1f3864;--soft:#e6ecf5;--amber:#b8651b;--ok:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:0 0 2px;font-size:26px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.big{font-size:40px;font-weight:900;color:var(--navy);line-height:1.1}.big small{font-size:16px;color:var(--muted);font-weight:500}
+.row{display:grid;grid-template-columns:240px 1fr 48px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy)}
+.low .bar i{background:var(--amber)}.low span:first-child{color:var(--amber);font-weight:700}
+.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:700;font-size:13px}td.c{text-align:center}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);color:var(--navy)}
+.tag.t0{background:#fbefe2;color:var(--amber)}.tag.t2{background:#e6f3ea;color:var(--ok)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 14px;background:var(--navy);color:#fff;cursor:pointer}
+button.g{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.gate{max-width:360px;margin:12vh auto;text-align:center}.gate input{font:inherit;font-size:20px;text-align:center;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.msg{color:#b3261e;min-height:1.4em}.live{font-size:13px;color:var(--ok);font-weight:700}
+.tip{background:#fff8ec;border:1px solid #f0d9b5;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+<div id="gate" class="gate card"><h1>강사용 결과 보기</h1><p class="sub">관리자 키를 입력하세요</p>
+<input id="key" type="password" inputmode="numeric" autocomplete="off"><button id="go">열기</button><p class="msg" id="gmsg"></p></div>
+<div id="app" hidden>
+<h1>1분 진단 결과 모아보기</h1>
+<p class="sub">제천시종합자원봉사센터 · 역량강화 생성형 AI 업무 활용 · <span class="live" id="live">연결 중…</span></p>
+<div class="tools"><button class="g" id="csv">CSV 내려받기</button><a href="jecheon-selfcheck.html" target="_blank"><button class="g" type="button">진단 페이지 열기</button></a></div>
+<div class="grid">
+<div class="card"><h2>참여</h2><div class="big" id="cnt">0<small>명</small></div><div class="sub" id="avg" style="margin:6px 0 0"></div></div>
+<div class="card"><h2>단계별 인원</h2><div id="lv"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>문항별 평균 (0~3점) · 주황색 = 오늘 더 짚을 부분</h2><div id="qs"></div><div class="tip" id="focus"></div></div>
+<div class="card" style="margin-top:14px"><h2>참여자별 결과</h2>
+<table><thead><tr><th>이름</th><th>소속</th><th class="c">점수</th><th>단계</th><th>올린 시각</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const COURSE="jecheon-2026-12", KEY="123456";
+const Q=["생성형 AI 써 본 경험", "공문·보고서 초안을 AI로", "부탁하는 방식(프롬프트)", "마음에 안 들 때 고치는 법", "AI 오류(숫자·날짜) 인식", "개인정보 입력 습관", "매뉴얼 올려서 묻기(NotebookLM)", "엑셀 함수·구글 폼을 AI로"];
+const LEVELS=["처음","써본 적 있음","업무에 쓰는 중"];
+const QF=[null,"③ 공문 초안 시연","① 4요소·역질문","① 같은 대화에서 이어서 고치기","① 사실 확인·③ 날짜 대조","보안 3원칙·가명","② NotebookLM","⑤ 엑셀·구글 폼"];
+const $=id=>document.getElementById(id), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let rows=[];
+function open(){ $("gate").hidden=true; $("app").hidden=false; start(); }
+$("go").onclick=()=>{ if($("key").value.trim()===KEY){ try{sessionStorage.setItem("sc-admin","1")}catch(e){} open(); } else $("gmsg").textContent="키가 맞지 않아요."; };
+$("key").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+try{ if(sessionStorage.getItem("sc-admin")==="1") open(); }catch(e){}
+function start(){
+  const db=getFirestore(initializeApp({"apiKey": "AIzaSyDk5yBpOslL5o_CYMoDuGrOE0BX-fzvHCw", "authDomain": "gen-lang-client-0753069815.firebaseapp.com", "projectId": "gen-lang-client-0753069815", "storageBucket": "gen-lang-client-0753069815.firebasestorage.app", "messagingSenderId": "704587947766", "appId": "1:704587947766:web:4723c99ff242e1a74756d7"}),"ai-studio-05a2d50c-f519-4cba-99cc-ccdeda809ed7");
+  onSnapshot(query(collection(db,"selfcheck"),where("course","==",COURSE)),snap=>{
+    rows=snap.docs.map(d=>d.data()).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+    $("live").textContent="실시간 연결됨 · "+new Date().toLocaleTimeString("ko-KR"); render();
+  },err=>{ $("live").textContent="불러오지 못했어요: "+err.message; $("live").style.color="#b3261e"; });
+}
+function render(){
+  const n=rows.length; $("cnt").innerHTML=n+"<small>명</small>";
+  const avg=n?rows.reduce((a,r)=>a+(+r.score||0),0)/n:0; $("avg").textContent=n?`평균 ${avg.toFixed(1)} / 24점`:"아직 올라온 결과가 없어요";
+  $("lv").innerHTML=LEVELS.map(l=>{const c=rows.filter(r=>r.level===l).length;return `<div class="row"><span>${l}</span><div class="bar"><i style="width:${n?c/n*100:0}%"></i></div><span class="n">${c}명</span></div>`}).join("");
+  const qa=Q.map((_,k)=>{const v=rows.map(r=>(r.answers||[])[k]).filter(x=>x!==undefined&&x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+  const ranked=qa.map((v,k)=>[v,k]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0]); const low=new Set(ranked.slice(0,3).map(x=>x[1]));
+  $("qs").innerHTML=Q.map((q,k)=>{const v=qa[k];return `<div class="row ${n&&low.has(k)?'low':''}"><span>${k+1}. ${q}</span><div class="bar"><i style="width:${v===null?0:v/3*100}%"></i></div><span class="n">${v===null?'-':v.toFixed(1)}</span></div>`}).join("");
+  $("focus").innerHTML=n?"<b>오늘 더 짚을 곳</b> · "+ranked.slice(0,3).map(x=>`${x[1]+1}번 → ${QF[x[1]]||"① 기본기"}`).join(" / "):"결과가 올라오면 낮은 문항 3개와 짚을 실습을 알려 드려요.";
+  $("tb").innerHTML=rows.map(r=>{const t=LEVELS.indexOf(r.level);return `<tr><td>${esc(r.name)}</td><td>${esc(r.org)}</td><td class="c">${esc(r.score)}</td><td><span class="tag t${t}">${esc(r.level)}</span></td><td>${r.ts?new Date(r.ts).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):""}</td></tr>`}).join("");
+}
+$("csv").onclick=()=>{
+  const head=["이름","소속","점수","단계","올린 시각",...Q.map((q,k)=>`${k+1}. ${q}`)];
+  const lines=[head,...rows.map(r=>[r.name,r.org,r.score,r.level,r.ts,...Q.map((_,k)=>(r.answers||[])[k]??"")])].map(a=>a.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(","));
+  const b=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(b); a.download="jecheon_selfcheck_results.csv"; a.click();
+};
+</script></body></html>
