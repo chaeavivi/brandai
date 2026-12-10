@@ -36,7 +36,10 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:20;background:rgba(244,247,250,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{overflow-x:auto;padding:8px 16px;scrollbar-width:none}
 .nav .wrap::-webkit-scrollbar{display:none}
-.nav-in{display:flex;flex-wrap:wrap;gap:6px}
+.nav-in{display:flex;flex-direction:column;gap:6px;width:max-content}
+.nav-g{display:flex;gap:6px;align-items:center}
+.nav-l{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--navy);padding:6px 10px;border-radius:6px;white-space:nowrap}
+@media (min-width:900px){.nav .wrap{overflow-x:visible}.nav::after{display:none}.nav-in{width:auto}.nav-g{flex-wrap:wrap}}
 .nav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(to right,rgba(244,247,250,0),#f4f7fa 80%);pointer-events:none;opacity:0;transition:opacity .15s}
 .nav.more::after{opacity:1}
 .nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);white-space:nowrap}
@@ -835,17 +838,14 @@ ${doneRow('mail')}</div>
 document.getElementById('main').innerHTML = html;
 
 /* nav */
-const navItems=[['start','시작'],...SECTIONS.flatMap(s=>s.id==='img'?[[s.id,s.nav],['photo','증명사진']]:[[s.id,s.nav]]),['kw','키워드'],['files','자료실'],['end','마무리'],['mail','후기 메일']];
+const navLink=([id,t])=>`<a href="#${id}" data-n="${id}" class="${store[id]?'done':''}">${t}</a>`;
+const secNav=d=>SECTIONS.filter(x=>x.day===d).flatMap(s=>s.id==='img'?[[s.id,s.nav],['photo','증명사진']]:[[s.id,s.nav]]);
+const navGroups=[['1회차 · 12/11',[['start','시작'],...secNav('d1')]],['2회차 · 12/14',secNav('d2')],['공통',[['kw','키워드'],['files','자료실'],['end','마무리'],['mail','후기 메일']]]];
 const nav=document.getElementById('nav');
-nav.innerHTML='<div class="nav-in">'+navItems.map(([id,t])=>`<a href="#${id}" data-n="${id}" class="${store[id]?'done':''}">${t}</a>`).join('')+'</div>';
-/* 메뉴는 2줄: 넓은 화면은 2줄에 다 보이고, 좁은 휴대폰은 2줄로 옆으로 밀기(오른쪽 흐림 = 더 있음) */
+nav.innerHTML='<div class="nav-in">'+navGroups.map(([g,items])=>`<div class="nav-g"><span class="nav-l">${g}</span>${items.map(navLink).join('')}</div>`).join('')+'</div>';
 const navIn=nav.firstChild, navBar=nav.parentElement;
-function navRows(){return new Set([...navIn.children].map(a=>a.offsetTop)).size}
 function navMore(){navBar.classList.toggle('more',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4)}
 function navFit(){
-  navIn.style.width='';
-  let w=navIn.clientWidth;
-  while(navRows()>2 && w<2000){w+=16;navIn.style.width=w+'px'}
   document.documentElement.style.scrollPaddingTop=(navBar.offsetHeight+8)+'px';
   navMore();
 }
