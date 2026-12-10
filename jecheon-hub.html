@@ -375,9 +375,29 @@ const SECTIONS = [
    {label:'Gemini: 구글 폼 문항 만들기', text:`자원봉사 프로그램 만족도 조사 구글 폼을 만들려고 해.
 문항 8개 이내로, 문항마다 유형(객관식·척도·단답·장문)과 선택지까지 써 줘.
 개인정보는 묻지 않고, 마지막에 '다시 참여할 의향' 문항을 넣어 줘.`},
+   {label:'Apps Script: 문항 → 구글 폼 자동 생성 (같은 대화창에 이어서)', text:`방금 만든 문항을 그대로 구글 폼으로 만들어 주는 Google Apps Script 코드를 써 줘.
+- FormApp.create로 새 폼을 만들고, 폼 제목과 설명(익명·소요 시간 안내)도 넣어 줘.
+- 문항 유형은 그대로: 객관식, 선형 배율(1~5), 객관식 그리드, 체크박스, 단답형, 장문형.
+- 선택지, 필수 여부, '기타' 선택지가 필요한 문항은 그대로 넣어 줘.
+- 이메일은 수집하지 마.
+- 마지막에 Logger.log로 편집용 URL과 응답자 배포용 URL을 출력해 줘.
+- 함수 이름은 createVolunteerSurvey로 하고, 한 번에 복사할 수 있게 코드 블록 하나로만 줘.`}],
+  html:`<span class="lbl" style="margin-top:16px">Apps Script로 폼 자동 생성 순서</span>
+<div class="dev">
+<div><b>1</b>위 'Gemini: 구글 폼 문항 만들기'로 문항 받기</div>
+<div><b>2</b>같은 대화창에 'Apps Script' 카드 붙여넣기 → 나온 코드 오른쪽 위 [복사]</div>
+<div><b>3</b><a href="https://script.google.com" target="_blank" rel="noopener" style="color:#3E7CB1;font-weight:700">script.google.com</a> → [새 프로젝트] → 기존 코드 모두 지우고 붙여넣기 → 저장(Ctrl+S)</div>
+<div><b>4</b>위쪽 함수 이름이 createVolunteerSurvey인지 확인 → ▶ [실행]</div>
+<div><b>5</b>처음 1회 권한 승인: [권한 검토] → 내 계정 → [고급] → '(안전하지 않음)으로 이동' → [허용]</div>
+<div><b>6</b>아래 [실행 로그]의 편집용 URL·응답자 URL 클릭 → 폼 완성</div>
+<div><b>7</b>폼 [응답] 탭 → [Sheets에 연결] → 응답이 모이면 '폼 응답 분석' 카드로 분석</div>
+</div>
+<p class="ok"><b>오류가 나면</b> 실행 로그의 빨간 문장을 그대로 복사해 같은 대화창에 아래 카드와 함께 보내세요. 내 계정으로 만든 폼이라 '고급 → 이동'은 안전해요.</p>`,
+  prompts2:[{label:'Apps Script 오류 고치기', text:`위 코드를 실행했더니 아래 오류가 났어. 원인을 한 줄로 설명하고, 고친 전체 코드를 코드 블록 하나로 다시 줘.
+
+[오류 문장 붙여넣기]`},
    {label:'폼 응답 분석', text:`첨부한 설문 응답 파일을 분석해 줘.
 프로그램별 평균 만족도 표, 좋았던 점·아쉬웠던 점 요약(각 3줄), 내년 개선 제안 3가지.`}],
-  html:`<div class="dev"><div><b>폼</b>Gemini가 만든 문항을 <a href="https://forms.google.com" target="_blank" rel="noopener" style="color:#3E7CB1;font-weight:700">구글 폼</a>에 옮겨 담기 → 응답 시트 연결 → 결과 분석</div></div>`,
   files2:['csv','sched'],
   ok:'검산: 분야별 활동시간 합계가 전체 합계와 같은지 확인'},
 
