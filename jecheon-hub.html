@@ -222,7 +222,7 @@ const SECTIONS = [
 
  {day:'d1', id:'nlm', nav:'② NotebookLM', badge:'1부', title:'NotebookLM — 업무 매뉴얼에게 묻기', time:'25분',
   desc:'아래 가상 업무 매뉴얼을 내려받아 NotebookLM에 소스로 올리세요. 실제 업무에서는 센터 매뉴얼·지침을 올리면 됩니다.',
-  files:['manual'], link:['https://notebooklm.google.com','NotebookLM 열기'],
+  files:['manual','mois'], link:['https://notebooklm.google.com','NotebookLM 열기'],
   prompts:[
    {label:'질문 1 — 매뉴얼에서 답 찾기', text:`봉사시간 실적 정정 요청은 언제까지 받을 수 있어? 근거가 된 부분도 알려 줘.`},
    {label:'질문 2 — 신규 직원용 FAQ', text:`이 매뉴얼로 신규 직원이 가장 많이 물어볼 질문 10개와 답을 표로 만들어 줘. 답마다 매뉴얼 항목 번호를 붙여 줘.`},
@@ -419,6 +419,7 @@ const SECTIONS = [
 
 const FILES = {
  manual:['files/Jecheon_Volunteer_Center_Manual.txt','Jecheon_Volunteer_Center_Manual.txt','t','TXT','가상 업무 매뉴얼','NotebookLM 소스용'],
+ mois:['https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000059&nttId=122864','','p','PDF','2026 자원봉사센터 운영지침 (행정안전부)','공식 게시판에서 첨부 PDF 내려받아 소스로 추가'],
  form:['files/Jecheon_Result_Report_Form.docx','Jecheon_Result_Report_Form.docx','w','DOC','결과보고서 실습 양식','한글로 열어 채운 뒤 HWPX로 저장'],
  xlsx:['files/Jecheon_Volunteer_List_Practice.xlsx','Jecheon_Volunteer_List_Practice.xlsx','x','XLS','봉사자 명단 (정리 전)','가상 데이터 · 형식 뒤섞임·중복 포함'],
  csv:['files/Jecheon_Survey_Responses.csv','Jecheon_Survey_Responses.csv','x','CSV','만족도 설문 응답','구글 폼 응답 분석 실습용'],
@@ -455,7 +456,7 @@ const save=()=>{try{localStorage.setItem('hub-done',JSON.stringify(store))}catch
 const CLIP = [];
 const reg = t => (CLIP.push(t), CLIP.length-1);
 
-function fileCard(k){const f=FILES[k];return `<a href="${encodeURI(f[0])}" download="${f[1]}"><span class="ic ${f[2]}">${f[3]}</span><span><strong>${f[4]}</strong><small>${f[5]}</small></span></a>`}
+function fileCard(k){const f=FILES[k];const ext=/^https?:/.test(f[0]);return `<a href="${ext?f[0]:encodeURI(f[0])}" ${ext?'target="_blank" rel="noopener"':`download="${f[1]}"`}><span class="ic ${f[2]}">${f[3]}</span><span><strong>${f[4]}</strong><small>${f[5]}</small></span></a>`}
 
 function promptBlock(p){
   const head = p.label ? `<span class="lbl">${p.label}</span>` : '<span class="lbl">프롬프트</span>';
