@@ -97,7 +97,7 @@ button.copy:active{transform:scale(.98)}
 .img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-top:10px;display:block}
 .files a{display:flex;align-items:center;gap:12px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:60px}
 .files .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex:none}
-.files .x{background:#1f7a4d}.files .w{background:#2b5797}.files .p{background:#c0392b}.files .t{background:#55657a}
+.files .x{background:#1f7a4d}.files .w{background:#2b5797}.files .p{background:#c0392b}.files .t{background:#55657a}.files .i{background:#d6336c}
 .files strong{display:block;font-size:15px;color:var(--navy)}
 .files small{font-size:13px;color:var(--sub)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -439,7 +439,8 @@ const SECTIONS = [
  {day:'d2', id:'canva', nav:'⑧ Canva', badge:'2부', title:'Canva 홍보물 디자인 & 규격', time:'50분',
   desc:'1회차에 만든 배경 이미지를 올려 포스터를 완성하고, 같은 디자인을 다른 크기로 바꿔 봅니다.',
   link:['https://www.canva.com/','Canva 열기'],
-  html:`<span class="lbl">홍보물 규격표</span>
+  html:`<div class="files" style="margin-bottom:16px"><a href="files/Jecheon_Center_Logo.png" download="Jecheon_Center_Logo.png"><span class="ic i">PNG</span><span><strong>센터 로고 내려받기</strong><small>투명 배경 · 포스터·카드뉴스 하단에 넣기</small></span></a></div>
+<span class="lbl">홍보물 규격표</span>
 <div class="tbl"><table class="sz"><tr><th>구분</th><th>규격</th><th>메모</th></tr>
 <tr><td>A4</td><td>210 × 297mm</td><td>안내문·전단</td></tr>
 <tr><td>A3</td><td>297 × 420mm</td><td>게시판 포스터</td></tr>
@@ -528,6 +529,7 @@ const FILES = {
  plan:['files/Jecheon_Volunteer_College_Plan_2026.pdf','Jecheon_Volunteer_College_Plan_2026.pdf','p','PDF','제16기 자원봉사대학 운영계획서','센터 제공 · 강사명 일부 가림'],
  letter:['files/Jecheon_Banner_Request_Letter.pdf','Jecheon_Banner_Request_Letter.pdf','p','PDF','현수막 행정게시대 협조 공문','센터 제공 · 공문 틀 실습용'],
  sched:['files/Jecheon_Volunteer_College_Schedule_Budget.xlsx','Jecheon_Volunteer_College_Schedule_Budget.xlsx','x','XLS','자원봉사대학 일정·강사료·예산','계획서 표를 옮긴 검산 실습용'],
+ logo:['files/Jecheon_Center_Logo.png','Jecheon_Center_Logo.png','i','PNG','제천시종합자원봉사센터 로고','센터 제공 · 포스터·카드뉴스에 넣기 (투명 배경)'],
  txt:['files/Jecheon_Sample_Data_All.txt','Jecheon_Sample_Data_All.txt','t','TXT','예시 자료 전체','공문·보도자료·회의·모집 메모']
 };
 
