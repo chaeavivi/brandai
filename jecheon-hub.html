@@ -426,6 +426,14 @@ const SECTIONS = [
 첫 줄은 눈에 띄는 한 문장, 본문 5줄 이내, 신청 방법 포함, 해시태그 5개.`},
    {label:'Gemini: 홍보 이미지', text:`봉사자 모집 카드뉴스 표지 이미지를 만들어 줘. 대학생과 어르신이 함께 웃으며 이야기하는 장면, 따뜻한 실내, 밝은 색감, 정사각형. 글자는 넣지 마.`},
    {label:'감사 카드 문구', text:`한 해 동안 활동한 봉사자에게 보낼 감사 카드 문구를 써 줘. 3줄 이내, 대상별로 3가지(어르신 봉사자 / 대학생 / 기업 봉사단).`}],
+  html:`<div class="bld" id="cbld" style="margin-top:18px"><span class="lbl">직접 만들기 · 카피 프롬프트 빈칸 채우기</span>
+<p class="desc">위 카드는 정해진 프롬프트예요. 이번엔 빈칸을 내 생각대로 바꿔서 직접 프롬프트를 만들어 보세요. 회색 글씨는 예시예요. 빈칸은 빼고 조립됩니다.</p>
+<label><span class="bt"><i>① 역할</i>AI를 누구로 세울까요?</span><input data-cb="role" placeholder="자원봉사센터 홍보 담당자이자 카피라이터"></label><label><span class="bt"><i>② 무엇</i>어떤 카피를 만들까요?</span><input data-cb="what" placeholder="봉사자 모집 포스터 헤드카피"></label><label><span class="bt"><i>③ 개수</i>몇 개 받을까요?</span><input data-cb="count" placeholder="5개"></label><label><span class="bt"><i>④ 보는 사람</i>누가 보고 마음이 움직여야 하나요?</span><input data-cb="aud" placeholder="봉사가 처음인 20~30대 직장인"></label><label><span class="bt"><i>⑤ 말투</i>어떤 느낌으로?</span><input data-cb="tone" placeholder="따뜻하지만 과장 없이"></label><label><span class="bt"><i>⑥ 조건</i>글자 수·꼭 들어갈 것</span><input data-cb="cond" placeholder="15자 이내, 참여 혜택이 느껴지게"></label><label><span class="bt"><i>⑦ 피할 말</i>쓰지 말았으면 하는 표현</span><input data-cb="avoid" placeholder="사랑, 나눔 같은 흔한 말"></label><label><span class="bt"><i>⑧ 결과 모양</i>어떻게 받아 볼까요?</span><input data-cb="fmt" placeholder="표(카피 / 노린 느낌 한 줄)"></label><label><span class="bt"><i>⑨ 내용</i>모집 개요·행사 메모를 붙여넣기 (개인정보 빼기)</span><textarea data-cb="src" placeholder="모집 개요를 여기에 붙여넣기"></textarea></label>
+<label class="done-row" style="margin-top:12px"><input type="checkbox" id="cbAsk"> 쓰기 전에 AI가 나한테 먼저 질문하게 하기 (역질문)</label>
+<div class="pv"><span class="lbl">조립된 프롬프트</span><div class="box" id="cbOut"></div></div>
+<div class="btns"><button class="copy" id="cbCopy">조립된 프롬프트 복사</button></div>
+<div class="row2"><button id="cbEx">예시로 채워 보기</button><button id="cbClr">모두 지우기</button></div>
+<p class="ok"><b>비교해 보기</b> 위 '모집 카피' 카드 결과와 나란히 놓고, 무엇을 바꿨더니 결과가 어떻게 달라졌는지 한 줄로 적어 보세요. 다듬을 땐 같은 대화창에 "3번을 더 짧게", "어르신 대상으로 바꿔 줘"처럼 이어서 보내면 돼요.</p></div>`,
   link:['https://gemini.google.com/','Gemini 열기']},
 
  {day:'d2', id:'canva', nav:'⑧ Canva', badge:'2부', title:'Canva 홍보물 디자인 & 규격', time:'50분',
@@ -1065,6 +1073,26 @@ document.getElementById('bCopy').addEventListener('click',async()=>{const t=bBui
 document.getElementById('bEx').addEventListener('click',()=>{bIn.forEach(el=>{if(!el.value){const b=BLD.find(x=>x.k===el.dataset.b);el.value=b.k==='src'?DATA.gm:b.ex;bst[b.k]=el.value}});try{localStorage.setItem('hub-bld',JSON.stringify(bst))}catch(e){};bRender()});
 document.getElementById('bClr').addEventListener('click',()=>{bIn.forEach(el=>el.value='');bst={};try{localStorage.removeItem('hub-bld')}catch(e){};bRender()});
 bRender();
+/* 카피 프롬프트 빈칸 조립 (⑦) */
+(function(){const box=document.getElementById('cbld')||(typeof d2Kids!=='undefined'?d2Kids.map(n=>n.querySelector?n.querySelector('#cbld'):null).find(Boolean):null);if(!box)return;const $=id=>box.querySelector('#'+id);
+let cst={};try{cst=JSON.parse(localStorage.getItem('hub-cb')||'{}')}catch(e){}
+const ins=[...box.querySelectorAll('[data-cb]')],out=$('cbOut'),ask=$('cbAsk');
+const v=k=>{const el=ins.find(x=>x.dataset.cb===k);return el?el.value.trim():''};
+function build(){const L=[];const r=roleLine(v('role'));if(r)L.push(r);
+ if(v('what'))L.push(`${v('src')?'아래 내용을 바탕으로 ':''}${jo(v('what'),'을','를')} ${v('count')?v('count')+' ':''}써 줘.`);
+ if(v('aud'))L.push(`- 보는 사람: ${v('aud')}`);if(v('tone'))L.push(`- 말투: ${v('tone')}`);
+ if(v('cond'))L.push(`- 조건: ${v('cond')}`);if(v('avoid'))L.push(`- 피할 표현: ${v('avoid')}`);
+ if(v('fmt'))L.push(`- 결과 형식: ${v('fmt')}`);
+ if(L.length&&ask.checked)L.push('- 쓰기 전에, 더 좋은 카피를 위해 나한테 물어볼 것 3가지를 먼저 질문해 줘.');
+ if(v('src'))L.push(`\n[내용]\n${v('src')}`);return L.join('\n')}
+function render(){const t=build();out.textContent=t||'칸을 채우면 여기에 프롬프트가 조립돼요.';out.style.color=t?'':'#8a99ab'}
+function keep(){try{localStorage.setItem('hub-cb',JSON.stringify(cst))}catch(e){}}
+ins.forEach(el=>{el.value=cst[el.dataset.cb]||'';el.addEventListener('input',()=>{cst[el.dataset.cb]=el.value;keep();render()})});
+ask.checked=!!cst._ask;ask.addEventListener('change',()=>{cst._ask=ask.checked;keep();render()});
+$('cbCopy').addEventListener('click',async()=>{const t=build();if(!t){showToast('칸을 먼저 채워 주세요');return}const ok=await copyText(t);showToast(ok?'복사됐어요 · AI 앱에 붙여넣기':'복사가 안 되면 글을 길게 눌러 선택해 주세요')});
+$('cbEx').addEventListener('click',()=>{ins.forEach(el=>{if(!el.value){el.value=el.dataset.cb==='src'?DATA.rc:el.placeholder;cst[el.dataset.cb]=el.value}});keep();render()});
+$('cbClr').addEventListener('click',()=>{ins.forEach(el=>el.value='');ask.checked=false;cst={};try{localStorage.removeItem('hub-cb')}catch(e){};render()});
+render()})();
 /* 증명사진 복사기: 칩을 고르면 아래 칸에 프롬프트, 복사는 고른 것 하나 */
 let phI=0; const phChips=document.getElementById('phChips'), phBox=document.getElementById('phBox'), phTip=document.getElementById('phTip');
 function phShow(i){
