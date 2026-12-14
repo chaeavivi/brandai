@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEO AI 실전 활용 과정 7회 | 수업 허브</title>
+<meta name="description" content="CEO AI 실전 활용 과정 7회 수업 허브. SNS 채널 운영 핵심전략 진행표와 프롬프트 모음.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친절한 수업 안내판 — 50대 대표님이 옆에 띄워 두고 따라 하는 화면 (5회 허브와 같은 틀)
+   IDEA: 강의장 칠판에 붙는 '오늘의 진행표' — 큰 시간, 큰 단계, 바로 누르는 링크
+   PICTURE: 첫 화면 = 6단계 진행 트랙, 프로필 단계에는 실시간 프로필 미리 보기
+   COLOUR and TYPE: 네이비·블루·레드 / Noto Sans KR 900·700·400, 본문 18px
+   LAYOUT: 상단 제목 → 진행 트랙 → 단계별 카드(복사 버튼) → 갤러리 → 막힐 때 → 8회 예고 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1724);--panel:light-dark(#f1f5fc,#172235);--ink:light-dark(#12233f,#e9eef7);
+--sub:light-dark(#4a5a74,#a9b6cc);--navy:light-dark(#13294b,#dfe8f7);--blue:light-dark(#2563c9,#7fb0ff);
+--red:light-dark(#d7372b,#ff7b70);--line:light-dark(#d6e0f0,#2a3a55);--chip:light-dark(#e3ecfb,#1f3152)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+a{color:var(--blue)}
+.top{background:#13294b;color:#fff}
+.top .kicker{font-weight:500;opacity:.85;margin:0 0 6px}
+.top h1{font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+.top p.meta{margin:0;font-size:17px;opacity:.9}
+.goal{display:inline-block;margin-top:20px;background:#fff;color:#13294b;font-weight:700;padding:10px 18px;border-radius:10px;line-height:1.5}
+.goal b{color:#d7372b}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.teacher{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px 20px}
+.teacher .who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.teacher .av{width:52px;height:52px;border-radius:50%;background:#fff;color:#13294b;font-weight:900;font-size:22px;display:grid;place-items:center;flex:none}
+.teacher strong{display:block;font-size:20px}
+.teacher .who span{font-size:15px;opacity:.85;line-height:1.45}
+.teacher .who span.org{display:inline-block;margin-bottom:4px;background:#fff;color:#13294b;font-weight:700;font-size:15px;opacity:1;padding:2px 10px;border-radius:999px}
+.teacher ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;display:grid;gap:4px;opacity:.95}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr);gap:22px}}
+/* 진행 트랙 */
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-34px}
+.stop{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px 18px 14px;box-shadow:0 10px 24px rgba(19,41,75,.12);display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}
+.stop:hover{border-color:var(--blue)}
+.stop .t{font-weight:900;font-size:26px;color:var(--blue);white-space:nowrap}
+.stop .n{font-weight:700;font-size:15px;color:var(--red)}
+.stop .h{font-weight:700;font-size:20px;line-height:1.35}
+.stop .tool{font-size:15px;color:var(--sub)}
+.breaks{margin:14px 0 0;color:var(--sub);font-size:16px}
+/* 단계 */
+.step{border-top:1px solid var(--line)}
+.step h2{font-weight:900;font-size:clamp(26px,3.4vw,34px);line-height:1.2;margin:0 0 6px}
+.step .when{font-weight:700;color:var(--blue);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.card{background:var(--panel);border-radius:14px;padding:20px}
+.card h3{margin:0 0 10px;font-size:20px}
+.card p{margin:0 0 10px}
+ol.do,ul.chk{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
+ol.do{counter-reset:s}
+ol.do li{counter-increment:s;position:relative;padding-left:44px}
+ol.do li::before{content:counter(s);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:16px}
+ul.chk label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px}
+ul.chk input{width:24px;height:24px;margin-top:4px;flex:none;accent-color:#2563c9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font:700 18px "Noto Sans KR",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.go{background:#2563c9;color:#fff}.go:hover{background:#1c4fa3}
+.ghost{background:var(--chip);color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.prompt{margin-top:14px}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.prompt .ph strong{font-size:18px}
+textarea{width:100%;min-height:240px;font:16px/1.6 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+textarea:focus,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:6px}
+.fields label{display:grid;gap:4px;font-weight:700;font-size:16px}
+.fields input,.fields select,.fields textarea{width:100%;min-height:48px;font:400 17px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.fields textarea{min-height:110px}
+.fields input:focus,.fields select:focus{border-color:var(--blue);outline:3px solid #f2b705;outline-offset:1px}
+.fields input.filled,.fields textarea.filled{border-color:var(--blue)}
+.note{margin:-4px 0 8px;color:var(--sub);font-size:15px}
+textarea[readonly]{background:var(--panel);border-style:dashed}
+.copy.ok{background:#1d8a4e;color:#fff}
+.tip{border-left:5px solid var(--red);background:var(--panel);padding:14px 18px;border-radius:0 12px 12px 0;margin-top:18px}
+.tip b{color:var(--red)}
+/* 미니 강의 */
+.trap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.trap .card{display:flex;flex-direction:column;gap:6px}
+.trap .big{font-weight:900;font-size:clamp(22px,2.6vw,28px);line-height:1.3;color:var(--navy)}
+.trap .big em{font-style:normal;color:var(--red)}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;background:var(--bg);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tbl thead th{background:#13294b;color:#fff;font-weight:700}
+.tbl tbody th{background:var(--chip);font-weight:700;white-space:nowrap}
+.tblwrap{overflow-x:auto;border-radius:12px}
+/* 정체성 문장 */
+.formula{font-weight:700;font-size:20px;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.formula span{color:var(--blue)}
+.sentence{font-weight:900;font-size:clamp(20px,2.4vw,24px);line-height:1.45;color:var(--navy);background:var(--bg);border-left:6px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:14px}
+/* 프로필 미리 보기 */
+.phone{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:18px;max-width:380px}
+.phone .row{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.phone .pic{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#2563c9,#13294b);color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center;flex:none}
+.phone .nums{display:flex;gap:16px;font-size:14px;color:var(--sub)}
+.phone .nums b{display:block;color:var(--ink);font-size:16px}
+.phone .pn{font-weight:700;font-size:16px;margin:0}
+.phone .cat{font-size:14px;color:var(--sub);margin:0}
+.phone .bio{font-size:15px;line-height:1.55;white-space:pre-line;margin:6px 0}
+.phone .lnk{font-size:15px;font-weight:700;color:var(--blue);word-break:break-all;margin:0}
+.phone .pbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.phone .pbtn span{background:var(--chip);border-radius:8px;text-align:center;font-size:14px;font-weight:700;padding:6px}
+.padlet{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);min-height:200px;display:grid;place-items:center}
+.padlet iframe{width:100%;height:680px;border:0;display:block}
+.pad-empty{margin:0;color:var(--sub);padding:24px;text-align:center}
+details{border:2px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px;background:var(--bg)}
+summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details p{margin:4px 0 14px;color:var(--sub)}
+.next{background:#13294b;color:#fff}
+.next h2{margin:0 0 8px;font-weight:900;font-size:clamp(24px,3vw,32px)}
+.next p{margin:0;opacity:.9}
+@media(max-width:860px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.trap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.track{grid-template-columns:minmax(0,1fr);margin-top:-24px}.stop .t{font-size:22px}body{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.stop{transition:transform .2s,border-color .2s}.stop:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+
+<header class="top band" style="padding-bottom:64px">
+  <div class="wrap head">
+    <div>
+      <p class="kicker">한국AI평생교육협회 · CEO AI 실전 활용 과정 7회</p>
+      <h1>SNS 채널 운영 핵심전략</h1>
+      <p class="meta">12월 16일(수) 13:00 – 17:00 · 강사 정민경 (한국AI평생교육협회 부회장)</p>
+      <div class="goal">오늘의 목표: <b>내 회사 SNS 채널 1개 정리</b><br>+ 제품 소개글 · 대표 칼럼 · 첫 게시물 · 한 달 계획</div>
+    </div>
+    <aside class="teacher">
+      <div class="who"><span class="av">정</span><div><span class="org">한국AI평생교육협회 부회장</span><strong>정민경 강사</strong><span>원주채아힐링센터 대표</span></div></div>
+      <ul>
+        <li>생성형 AI 출강: 한국전기공사협회 ISC · 농협 · 한국교통안전공단 · 원주시정신건강복지센터 · 사회복지법인 다하</li>
+        <li>바이브코딩으로 웹사이트·업무 자동화 직접 제작 (Claude Code · Gemini · Google AI Studio)</li>
+        <li>삼성SDI · 네이버파이낸셜 · 넥슨 · 무신사 · 제주항공 기업 출강</li>
+        <li>서울시교육청 교육연수원 3년째 출강</li>
+        <li>강의 경력 18년 · 평생교육사 · 컴퓨터그래픽스 전공</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="track">
+      <a class="stop" href="#step1"><span class="t">13:00</span><span class="n">1단계</span><span class="h">지난 수업 결과물 꺼내기</span><span class="tool">ChatGPT · 사진첩</span></a>
+      <a class="stop" href="#step2"><span class="t">13:20</span><span class="n">2단계</span><span class="h">주력 채널 1개 고르기</span><span class="tool">미니 강의 · ChatGPT</span></a>
+      <a class="stop" href="#step3"><span class="t">13:40</span><span class="n">3단계</span><span class="h">대표 철학과 한 문장</span><span class="tool">워크시트 · ChatGPT</span></a>
+      <a class="stop" href="#step4"><span class="t">14:30</span><span class="n">4단계</span><span class="h">프로필 정리·홈페이지 연결</span><span class="tool">인스타그램 · 블로그</span></a>
+      <a class="stop" href="#step5"><span class="t">15:10</span><span class="n">5단계</span><span class="h">제품 소개글 쓰기</span><span class="tool">ChatGPT · 홈페이지</span></a>
+      <a class="stop" href="#step6"><span class="t">15:40</span><span class="n">6단계</span><span class="h">AI로 첫 게시물 올리기</span><span class="tool">ChatGPT · 인스타그램</span></a>
+      <a class="stop" href="#step7"><span class="t">16:10</span><span class="n">7단계</span><span class="h">대표 칼럼 1편 쓰기</span><span class="tool">ChatGPT · 블로그</span></a>
+      <a class="stop" href="#step8"><span class="t">16:35</span><span class="n">8단계</span><span class="h">한 달 게시 계획 받기</span><span class="tool">ChatGPT · 휴대폰 메모</span></a>
+    </div>
+    <p class="breaks">쉬는 시간 14:20 · 15:30 (각 10분) · 16:50부터 서로 구경하기</p>
+  </div>
+</section>
+
+<section class="step band" id="step1">
+  <div class="wrap">
+    <h2>1단계. 지난 수업 결과물 꺼내기</h2>
+    <p class="when">13:00 – 13:20 · 오늘 SNS의 재료</p>
+    <div class="grid">
+      <div class="card">
+        <h3>찾아서 체크하기</h3>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="m1"><span><b>5회</b> 우리 회사 홈페이지 주소 (카톡에 저장해 둔 것)</span></label></li>
+          <li><label><input type="checkbox" data-k="m2"><span><b>2회</b> 회사 소개문 (ChatGPT 대화 목록에서 찾기)</span></label></li>
+          <li><label><input type="checkbox" data-k="m3"><span><b>3회</b> 상품·매장 사진 3장 (휴대폰 사진첩)</span></label></li>
+          <li><label><input type="checkbox" data-k="m4"><span><b>4회</b> 홍보 영상 (있으면)</span></label></li>
+          <li><label><input type="checkbox" data-k="m5"><span>인스타그램 또는 네이버 아이디·비밀번호</span></label></li>
+        </ul>
+        <div class="fields" style="margin-top:14px">
+          <label>5회 홈페이지 주소<input data-f="url" inputmode="url" placeholder="예: hanbit.lovable.app"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>소개문을 못 찾았을 때</h3>
+        <p>칸을 채우면 아래에 프롬프트 자동 완성 → 복사해서 ChatGPT에 붙여 넣기.</p>
+        <div class="fields">
+          <label>회사 이름<input data-f="name" placeholder="예: 한빛식품"></label>
+          <label>하는 일 (한 줄)<input data-f="what" placeholder="예: 국내산 재료로 전통 장류 제조"></label>
+          <label>주요 고객<input data-f="cust" placeholder="예: 40~60대 주부, 반찬가게"></label>
+          <label>우리만의 강점<input data-f="str" placeholder="예: 3대째 내려온 제조법"></label>
+        </div>
+        <div class="prompt">
+          <div class="ph"><strong>완성된 프롬프트</strong><button class="btn go copy" data-for="p0">복사하기</button></div>
+          <textarea id="p0" readonly style="min-height:170px"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="step2">
+  <div class="wrap">
+    <h2>2단계. 주력 채널 1개 고르기</h2>
+    <p class="when">13:20 – 13:40 · 다 하려다 다 놓치지 않기</p>
+    <div class="trap">
+      <div class="card">
+        <span class="note" style="margin:0">숫자의 함정</span>
+        <span class="big">팔로워 900명보다<br><em>우리 고객 50명</em></span>
+        <p>팔로워 수보다 문의·방문·구매로 이어지는 사람이 몇 명인지가 중요합니다.</p>
+      </div>
+      <div class="card">
+        <span class="note" style="margin:0">광고보다 서사</span>
+        <span class="big">"싸게 팝니다"보다<br><em>"왜 이 일을 하는지"</em></span>
+        <p>대표님의 이야기, 만드는 과정, 고객 후기가 광고 문구보다 오래 기억됩니다.</p>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>채널</th><th>잘 맞는 회사</th><th>고객이 찾아오는 방법</th><th>주로 올리는 것</th></tr></thead>
+        <tbody>
+          <tr><th>인스타그램</th><td>사진으로 보여 줄 게 많은 회사<br>(식품·인테리어·뷰티·공방)</td><td>피드·릴스·해시태그 둘러보기</td><td>사진 게시물, 짧은 영상</td></tr>
+          <tr><th>네이버 블로그</th><td>설명이 필요한 서비스<br>(세무·교육·병원·B2B)</td><td>네이버 검색</td><td>긴 정보글, 후기글</td></tr>
+          <tr><th>네이버 플레이스</th><td>손님이 찾아오는 매장<br>(식당·필라테스·부동산)</td><td>네이버 지도·"근처" 검색</td><td>매장 사진, 소식, 리뷰 답글</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3>① 칸 채우기</h3>
+        <p class="note">1단계에서 쓴 칸은 자동으로 같이 채워짐</p>
+        <div class="fields">
+          <label>회사 이름<input data-f="name" placeholder="예: 한빛식품"></label>
+          <label>파는 것 (상품·서비스)<input data-f="prod" placeholder="예: 된장, 고추장, 명절 선물세트"></label>
+          <label>주요 고객<input data-f="cust" placeholder="예: 40~60대 주부, 반찬가게"></label>
+          <label>지금 쓰는 SNS (없으면 비워 두기)<input data-f="now" placeholder="예: 블로그 가끔, 인스타 계정만 있음"></label>
+        </div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 채널 추천 프롬프트</strong><button class="btn go copy" data-for="p1">복사하기</button></div>
+          <textarea id="p1" readonly style="min-height:230px"></textarea>
+        </div>
+        <div class="fields" style="margin-top:14px">
+          <label>오늘 집중할 채널<select data-f="ch"><option value="인스타그램">인스타그램</option><option value="네이버 블로그">네이버 블로그</option><option value="네이버 플레이스">네이버 플레이스</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div class="links"><a class="btn go" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기</a></div>
+  </div>
+</section>
+
+<section class="step band" id="step3">
+  <div class="wrap">
+    <h2>3단계. 대표 철학과 우리 회사 한 문장</h2>
+    <p class="when">13:40 – 14:20 · 워크시트에 먼저 손으로 쓰기</p>
+    <div class="grid">
+      <div class="card">
+        <h3>② 대표 철학 · 세 가지 질문</h3>
+        <p class="note">길게 쓰지 않아도 됩니다. 떠오르는 대로 한 줄씩</p>
+        <div class="fields">
+          <label>이 일을 왜 시작했나요<input data-f="why" placeholder="예: 어머니 된장 맛을 잃고 싶지 않아서"></label>
+          <label>절대 타협하지 않는 원칙<input data-f="rule" placeholder="예: 수입 콩은 쓰지 않는다"></label>
+          <label>고객에게 하는 약속<input data-f="promise" placeholder="예: 내 가족이 먹는 것만 판다"></label>
+        </div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 대표 인사말 프롬프트</strong><button class="btn go copy" data-for="p6">복사하기</button></div>
+          <textarea id="p6" readonly style="min-height:300px"></textarea>
+        </div>
+        <div class="tip"><b>홈페이지에 바로.</b> 받은 인사말은 5회 홈페이지의 '회사 소개' 자리에 넣을 수 있습니다.</div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3>③ 정체성 한 문장</h3>
+        <p class="formula"><span>(누구)</span>에게 <span>(어떤 가치)</span>를 전하는 <span>(우리 역할)</span></p>
+        <div class="fields">
+          <label>누구에게 (대상)<input data-f="tgt" placeholder="예: 바쁜 맞벌이 가정"></label>
+          <label>어떤 가치를 (가치)<input data-f="val" placeholder="예: 3대째 이어 온 집밥의 손맛"></label>
+          <label>우리는 (역할)<input data-f="role" placeholder="예: 장 담그는 집"></label>
+          <label>문의 방법<input data-f="contact" placeholder="예: DM 또는 02-000-0000"></label>
+        </div>
+        <div class="sentence" id="sentence"></div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 소개글 프롬프트</strong><button class="btn go copy" data-for="p2">복사하기</button></div>
+          <textarea id="p2" readonly style="min-height:320px"></textarea>
+        </div>
+        <div class="tip"><b>쉬는 시간 전에.</b> ChatGPT가 준 소개글 중 마음에 드는 하나를 복사해 두기. 4단계에서 프로필에 붙여 넣습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="step4">
+  <div class="wrap">
+    <h2>4단계. 프로필 정리·홈페이지 연결</h2>
+    <p class="when">14:30 – 15:10 · 휴대폰으로 직접 하기</p>
+    <div class="grid">
+      <div class="card">
+        <h3>인스타그램</h3>
+        <ol class="do">
+          <li>프로필 → 오른쪽 위 <b>≡</b> 메뉴 → <b>계정 유형 및 도구</b> → <b>프로페셔널 계정으로 전환</b> → 카테고리 고르고 <b>비즈니스</b></li>
+          <li><b>프로필 편집</b> → 사진: 로고 또는 대표님 얼굴</li>
+          <li>이름: <b>회사명 + 업종 키워드</b> (예: 한빛식품 | 전통 장)</li>
+          <li>소개: 3단계에서 고른 소개글 붙여 넣기</li>
+          <li>링크 → <b>외부 링크 추가</b> → 5회 홈페이지 주소</li>
+        </ol>
+        <p class="note" style="margin-top:12px">앱 버전에 따라 메뉴 이름이 조금 다를 수 있습니다. 화면에서 같이 찾습니다.</p>
+      </div>
+      <div class="card">
+        <h3>네이버 블로그</h3>
+        <ol class="do">
+          <li>네이버 블로그 앱 → <b>내 블로그</b></li>
+          <li>프로필 영역의 <b>편집</b> → 프로필 사진 바꾸기</li>
+          <li>블로그 이름: <b>회사명 + 업종 키워드</b></li>
+          <li>소개글: 3단계 소개글 붙여 넣기</li>
+          <li>소개글 끝에 홈페이지 주소 한 줄 넣고 저장</li>
+        </ol>
+        <p class="note" style="margin-top:12px">인스타 비밀번호를 모르면 오늘은 블로그로 진행합니다.</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3>④ 내 프로필 미리 보기</h3>
+        <p class="note">칸을 채우면 오른쪽 화면이 바뀜 · 실제 프로필에 넣기 전에 확인</p>
+        <div class="fields">
+          <label>이름 칸 (회사명 + 업종 키워드)<input data-f="pname" placeholder="예: 한빛식품 | 전통 장"></label>
+          <label>고른 소개글 붙여 넣기<textarea data-f="bio" placeholder="ChatGPT에서 고른 소개글 붙여 넣기"></textarea></label>
+          <label>링크 (5회 홈페이지 주소)<input data-f="url" inputmode="url" placeholder="예: hanbit.lovable.app"></label>
+        </div>
+      </div>
+      <div style="display:grid;place-items:center">
+        <div class="phone" aria-label="프로필 미리 보기">
+          <div class="row">
+            <div class="pic" id="pv-pic">한</div>
+            <div class="nums"><span><b>8</b>게시물</span><span><b>50</b>고객</span><span><b>12</b>팔로잉</span></div>
+          </div>
+          <p class="pn" id="pv-name"></p>
+          <p class="cat">비즈니스</p>
+          <p class="bio" id="pv-bio"></p>
+          <p class="lnk" id="pv-url"></p>
+          <div class="pbtn"><span>메시지</span><span>연락처</span></div>
+        </div>
+      </div>
+    </div>
+    <details style="margin-top:22px"><summary>선택 · 문의 DM 자주 묻는 질문 만들기</summary>
+      <p>고객이 처음 메시지를 보낼 때 고를 수 있는 질문과 답입니다. 메뉴 위치는 앱마다 달라 강사님이 화면으로 함께 찾습니다. 아래 프롬프트로 질문과 답만 먼저 받아 두셔도 됩니다.</p>
+      <div class="prompt">
+        <div class="ph"><strong>완성된 자주 묻는 질문 프롬프트</strong><button class="btn go copy" data-for="p3">복사하기</button></div>
+        <textarea id="p3" readonly style="min-height:200px"></textarea>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="step band" id="step5">
+  <div class="wrap">
+    <h2>5단계. 제품 소개글 쓰기</h2>
+    <p class="when">15:10 – 15:30 · 홈페이지·블로그에 올릴 대표 상품 1개</p>
+    <div class="grid">
+      <div class="card">
+        <h3>⑤ 대표 상품 · 칸 채우기</h3>
+        <div class="fields">
+          <label>상품 이름<input data-f="pname2" placeholder="예: 1년 숙성 재래 된장"></label>
+          <label>특징 3가지<input data-f="feat" placeholder="예: 국산 콩 100%, 1년 숙성, 저염"></label>
+          <label>이런 분께 추천<input data-f="for" placeholder="예: 아이 반찬 걱정되는 부모님"></label>
+          <label>가격·주문 방법<input data-f="order" placeholder="예: 1kg 2만 원대, 스마트스토어 주문"></label>
+        </div>
+        <div class="tip"><b>쉬는 시간 전에.</b> 첫 게시물에 쓸 사진 1장 고르기.</div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 제품 소개 프롬프트</strong><button class="btn go copy" data-for="p7">복사하기</button></div>
+          <textarea id="p7" readonly style="min-height:340px"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="step6">
+  <div class="wrap">
+    <h2>6단계. AI로 첫 게시물 올리기</h2>
+    <p class="when">15:40 – 16:10 · 사진 1장 + 캡션 + 해시태그 5개</p>
+    <div class="grid">
+      <div class="card">
+        <h3>⑥ 첫 게시물 · 칸 채우기</h3>
+        <p class="note">쉬는 시간에 고른 사진 1장 기준</p>
+        <div class="fields">
+          <label>어떤 사진인가요<input data-f="photo" placeholder="예: 갓 담근 된장 항아리 3개"></label>
+          <label>고객의 고민 (첫 줄)<input data-f="worry" placeholder="예: 시판 된장은 너무 짜고 달다"></label>
+          <label>우리 상품의 차이<input data-f="diff" placeholder="예: 국산 콩만, 1년 이상 숙성"></label>
+          <label>지역·업종 키워드<input data-f="area" placeholder="예: 역삼동, 전통장"></label>
+        </div>
+        <div class="tip"><b>AIDA 순서.</b> 주목(고객 고민) → 흥미(우리 이야기) → 욕구(상품의 차이) → 행동(문의 방법). 문의 방법은 3단계 칸이 그대로 들어갑니다.</div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 게시글 프롬프트</strong><button class="btn go copy" data-for="p4">복사하기</button></div>
+          <textarea id="p4" readonly style="min-height:330px"></textarea>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>올리기</h3>
+          <ol class="do">
+            <li>ChatGPT 입력창 <b>+</b> → 사진 첨부 → 프롬프트 붙여 넣기</li>
+            <li>받은 글이 어색하면 "더 짧게", "말투를 친근하게"처럼 한 번만 고치기</li>
+            <li>인스타 <b>+</b> → 사진 → 글 붙여 넣기 → <b>공유</b> (망설여지면 임시저장)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="step7">
+  <div class="wrap">
+    <h2>7단계. 대표 칼럼 1편 쓰기</h2>
+    <p class="when">16:10 – 16:35 · 블로그와 홈페이지에 올리는 대표님의 글</p>
+    <div class="grid">
+      <div class="card">
+        <h3>⑦ 칼럼 · 칸 채우기</h3>
+        <p class="note">3단계 대표 철학이 자동으로 같이 들어갑니다</p>
+        <div class="fields">
+          <label>칼럼 주제<select data-f="topic">
+            <option value="제가 이 일을 시작한 이유">제가 이 일을 시작한 이유</option>
+            <option value="고객에게 꼭 지키는 약속 한 가지">고객에게 꼭 지키는 약속 한 가지</option>
+            <option value="우리 업계에서 고객이 잘 모르는 사실">우리 업계에서 고객이 잘 모르는 사실</option>
+            <option value="좋은 제품 고르는 법">좋은 제품 고르는 법</option>
+          </select></label>
+          <label>기억에 남는 일 한 가지<textarea data-f="episode" placeholder="예: 10년 단골 할머니가 이 맛 그대로 해 달라고 하신 일"></textarea></label>
+        </div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 칼럼 프롬프트</strong><button class="btn go copy" data-for="p8">복사하기</button></div>
+          <textarea id="p8" readonly style="min-height:340px"></textarea>
+        </div>
+        <div class="tip"><b>내 말투로 한 번만.</b> 받은 글을 소리 내어 읽어 보고, 대표님이 안 쓰는 말은 "이 표현은 빼 줘"로 고치기.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="step8">
+  <div class="wrap">
+    <h2>8단계. 한 달 게시 계획 받기</h2>
+    <p class="when">16:35 – 16:50 · 주 2회 × 4주 = 8개 · 칼럼 1편 포함</p>
+    <div class="grid">
+      <div class="card">
+        <h3>⑧ 한 달 계획 · 칸 채우기</h3>
+        <div class="fields">
+          <label>시작 날짜<input data-f="start" placeholder="예: 12월 22일"></label>
+          <label>올릴 요일 (주 2회)<select data-f="days"><option value="화요일·금요일">화요일·금요일</option><option value="월요일·목요일">월요일·목요일</option><option value="수요일·토요일">수요일·토요일</option></select></label>
+        </div>
+        <p style="margin-top:14px">스토리 · 고객 후기 · 꿀팁 3가지를 돌아가며 올리면 소재가 마르지 않습니다.</p>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 한 달 계획 프롬프트</strong><button class="btn go copy" data-for="p5">복사하기</button></div>
+          <textarea id="p5" readonly style="min-height:280px"></textarea>
+        </div>
+        <div class="tip"><b>받은 표는 바로 저장.</b> 휴대폰 메모에 붙여 넣거나, 날짜마다 캘린더 알림을 걸어 두기.</div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3>빨리 끝난 분 · 칼럼 하나로 일주일 치 만들기</h3>
+        <p>7단계에서 칼럼을 받은 <b>같은 ChatGPT 대화창</b>에 붙여 넣기. 칼럼 1편이 게시물 5개가 됩니다.</p>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="x1"><span>인스타 게시물 3개</span></label></li>
+          <li><label><input type="checkbox" data-k="x2"><span>카카오톡 채널 소식 1개</span></label></li>
+          <li><label><input type="checkbox" data-k="x3"><span>스레드 글 1개</span></label></li>
+        </ul>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 나누기 프롬프트</strong><button class="btn go copy" data-for="p9">복사하기</button></div>
+          <textarea id="p9" readonly style="min-height:300px"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>오늘 완성 체크</h3>
+      <ul class="chk">
+        <li><label><input type="checkbox" data-k="d1"><span>주력 채널 1개 결정</span></label></li>
+        <li><label><input type="checkbox" data-k="d2"><span>프로필 사진·이름·소개글 정리</span></label></li>
+        <li><label><input type="checkbox" data-k="d3"><span>프로필 링크에 홈페이지 주소 연결</span></label></li>
+        <li><label><input type="checkbox" data-k="d7"><span>대표 인사말·제품 소개글을 홈페이지에 넣을 곳 정하기</span></label></li>
+        <li><label><input type="checkbox" data-k="d4"><span>첫 게시물 1개 올리기 (또는 임시저장)</span></label></li>
+        <li><label><input type="checkbox" data-k="d8"><span>대표 칼럼 1편 블로그에 올리기 (또는 임시저장)</span></label></li>
+        <li><label><input type="checkbox" data-k="d5"><span>한 달 계획표를 휴대폰에 저장</span></label></li>
+        <li><label><input type="checkbox" data-k="d6"><span>아래 <a href="#gallery">우리 반 갤러리</a>에 채널 주소 올리기</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="gallery">
+  <div class="wrap">
+    <h2>서로 구경하기 · 우리 반 SNS 갤러리</h2>
+    <p class="when">16:50 – 17:00 · + 버튼 → 회사 이름과 채널 주소 → 옆 대표님 게시물에 댓글 한 줄</p>
+    <!-- 패들렛 주소: 패들렛 공유 → '블로그 또는 웹사이트에 임베드'의 iframe src 주소를 data-src 에, 새 창 주소를 data-open 에 넣기 -->
+    <div class="padlet" id="padlet" data-src="https://padlet.com/embed/s025q631wzxo9j248c0x" data-open="https://padlet.com/chaeahealingcenter/padlet-s025q631wzxo9j248c0x">
+      <p class="pad-empty">갤러리를 불러오는 중…</p>
+    </div>
+    <div class="links"><a class="btn go" id="padlet-open" href="#" target="_blank" rel="noopener" hidden>갤러리 새 창으로 열기</a></div>
+  </div>
+</section>
+
+<section class="step band" id="homework">
+  <div class="wrap">
+    <h2>숙제 · 5회 홈페이지에 오늘 쓴 글 넣기</h2>
+    <p class="when">집에서 20분 · 5회와 7회를 하나로 잇기</p>
+    <div class="grid">
+      <div class="card">
+        <h3>⑨ 칸 채우기</h3>
+        <p class="note">ChatGPT에서 받은 글을 그대로 붙여 넣기</p>
+        <div class="fields">
+          <label>대표 인사말 (3단계)<textarea data-f="greet" placeholder="3단계에서 받은 대표 인사말 붙여 넣기"></textarea></label>
+          <label>제품 소개글 (5단계)<textarea data-f="prodtxt" placeholder="5단계에서 받은 제품 소개글 붙여 넣기"></textarea></label>
+          <label>SNS 주소<input data-f="sns" inputmode="url" placeholder="예: instagram.com/hanbit_jang"></label>
+        </div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 홈페이지 수정 프롬프트</strong><button class="btn go copy" data-for="p10">복사하기</button></div>
+          <textarea id="p10" readonly style="min-height:300px"></textarea>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>따라 하기</h3>
+          <ol class="do">
+            <li>러버블(lovable.dev) 로그인 → 5회에 만든 프로젝트 열기</li>
+            <li>입력창에 위 프롬프트 붙여 넣고 보내기</li>
+            <li>미리보기 확인 → 오른쪽 위 <b>Publish</b>로 다시 게시</li>
+          </ol>
+          <p class="note" style="margin:10px 0 0">러버블 사용량이 없으면 다음 날 오전에 다시 하면 됩니다. Canva로 만든 분은 글을 직접 바꿔 넣기.</p>
+        </div>
+        <div class="links"><a class="btn ghost" href="https://lovable.dev" target="_blank" rel="noopener">러버블 열기</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="step band" id="faq">
+  <div class="wrap">
+    <h2>막힐 때</h2>
+    <p class="when">손을 들어 주셔도 됩니다</p>
+    <details><summary>인스타그램 비밀번호가 기억나지 않습니다</summary><p>로그인 화면의 '비밀번호를 잊으셨나요?'로 문자 인증을 받아 다시 설정합니다. 시간이 오래 걸리면 오늘은 네이버 블로그로 진행하고, 인스타그램은 집에서 이어서 하셔도 됩니다.</p></details>
+    <details><summary>프로페셔널 계정으로 바꾸면 무엇이 달라집니까?</summary><p>게시물을 몇 명이 봤는지 통계를 볼 수 있고, 프로필에 연락처 버튼을 달 수 있습니다. 요금은 들지 않으며, 언제든 개인 계정으로 되돌릴 수 있습니다.</p></details>
+    <details><summary>해시태그는 왜 5개만 넣습니까?</summary><p>인스타그램은 게시물 하나에 해시태그를 5개까지만 넣을 수 있게 바뀌었습니다. 지역·업종·상품 키워드로 고르면 충분합니다.</p></details>
+    <details><summary>ChatGPT에 사진이 올라가지 않습니다</summary><p>사진 없이 '어떤 사진인가요' 칸만 채워서 프롬프트를 보내셔도 글을 받을 수 있습니다.</p></details>
+    <details><summary>오늘 올린 게시물을 나중에 고칠 수 있습니까?</summary><p>네, 게시물 오른쪽 위 점 세 개 → 수정에서 글을 고칠 수 있습니다. 마음에 들지 않으면 보관하거나 삭제하셔도 됩니다.</p></details>
+  </div>
+</section>
+
+<section class="next band">
+  <div class="wrap">
+    <h2>8회에서 이어집니다</h2>
+    <p>오늘 만든 한 달 계획표와 워크시트를 꼭 챙겨 두십시오.</p>
+  </div>
+</section>
+
+<script>
+{
+  const store = {
+    get(k){ try { return localStorage.getItem('h7-' + k); } catch(e){ return null; } },
+    set(k, v){ try { localStorage.setItem('h7-' + k, v); } catch(e){} },
+    prev(k){ try { return localStorage.getItem('h5-f-' + k); } catch(e){ return null; } }
+  };
+
+  document.querySelectorAll('ul.chk input').forEach(function(box){
+    if (store.get(box.dataset.k) === '1') box.checked = true;
+    box.addEventListener('change', function(){ store.set(box.dataset.k, box.checked ? '1' : '0'); });
+  });
+
+  const F = {};
+  const raw = function(k){ return (F[k] || '').trim(); };
+  const v = function(k){ return raw(k) || '○○○'; };
+
+  const render = function(){
+    document.getElementById('p0').value =
+'우리 회사 소개문을 써 줘.\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 하는 일: ' + v('what') + '\n' +
+'- 주요 고객: ' + v('cust') + '\n' +
+'- 우리 강점: ' + v('str') + '\n\n' +
+'SNS와 홈페이지에 함께 쓸 수 있게 5문장 이내로, 읽기 쉽게 써 줘.';
+
+    document.getElementById('p1').value =
+'우리 회사는 ' + v('prod') + '을(를) 파는 ' + v('name') + '이고, 주요 고객은 ' + v('cust') + '입니다.\n' +
+'지금 쓰는 SNS: ' + (raw('now') || '거의 없음') + '\n\n' +
+'인스타그램·네이버 블로그·네이버 플레이스 중에서 처음 3개월 동안 집중할 채널 1개를 골라 주세요.\n' +
+'- 고른 이유 3가지\n' +
+'- 그 채널에서 우리 회사가 일주일에 할 일 3가지\n' +
+'- 나머지 두 채널은 언제부터 시작하면 좋을지 한 줄\n\n' +
+'50~60대 대표가 혼자 운영한다고 생각하고 쉽고 짧게 알려 주세요.';
+
+    const sen = v('tgt') + '에게 ' + v('val') + '을(를) 전하는 ' + v('role');
+    document.getElementById('sentence').textContent = sen;
+
+    const phil = '- 시작한 이유: ' + v('why') + '\n- 지키는 원칙: ' + v('rule') + '\n- 고객에게 하는 약속: ' + v('promise');
+    document.getElementById('p6').value =
+'우리 회사 홈페이지에 넣을 "대표 인사말"을 써 주세요.\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 하는 일: ' + v('what') + '\n' +
+phil + '\n\n' +
+'조건:\n' +
+'1. 대표가 직접 말하는 1인칭, 정중한 합니다체\n' +
+'2. 5~6문장, 과장 없이 진솔하게\n' +
+'3. 제목 한 줄은 명사형으로 끝내기 (예: "3대째 지켜 온 약속")\n' +
+'4. 마지막 문장은 고객에게 드리는 약속으로\n\n' +
+'그리고 위 내용을 바탕으로 "(누구)에게 (어떤 가치)를 전하는 (우리 역할)" 형식의 한 문장 후보 3개도 같이 주세요.';
+
+    document.getElementById('p2').value =
+'우리 회사 SNS 프로필 소개글을 만들어 주세요.\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 하는 일: ' + v('what') + '\n' +
+'- 우리 회사 한 문장: ' + sen + '\n' +
+'- 주력 채널: ' + v('ch') + '\n' +
+'- 문의 방법: ' + v('contact') + '\n\n' +
+'조건:\n' +
+'1. 150자 이내 소개글 3가지 안 (1번, 2번, 3번)\n' +
+'2. 3~4줄로 줄바꿈하고, 마지막 줄은 문의 방법으로 끝내기\n' +
+'3. 이모지는 1~2개만, 과장 표현은 빼기\n' +
+'4. 프로필 이름 칸에 쓸 "회사명 | 업종 키워드" 3가지\n' +
+'5. 우리 회사를 대표할 키워드 3개';
+
+    document.getElementById('p3').value =
+'우리 회사 ' + v('ch') + ' 문의 메시지에 쓸 "자주 묻는 질문" 4개와 답변을 만들어 주세요.\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 파는 것: ' + v('prod') + '\n' +
+'- 문의 방법: ' + v('contact') + '\n\n' +
+'질문은 고객이 처음 물어볼 만한 것(가격, 주문·예약 방법, 위치·영업시간, 배송·소요 기간)으로,\n' +
+'질문은 20자 이내, 답변은 정중한 합니다체 2문장 이내로 써 주세요. 모르는 정보는 [ ]로 비워 두세요.';
+
+    document.getElementById('p4').value =
+'첨부한 사진으로 ' + v('ch') + ' 게시글을 써 주세요.\n' +
+'(사진을 못 올렸다면 사진 설명: ' + v('photo') + ')\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 우리 회사 한 문장: ' + sen + '\n' +
+'- 고객의 고민: ' + v('worry') + '\n' +
+'- 우리 상품의 차이: ' + v('diff') + '\n' +
+'- 문의 방법: ' + v('contact') + '\n\n' +
+'구조 (AIDA):\n' +
+'1. 첫 줄: 고객의 고민으로 시선 끌기\n' +
+'2. 중간: 우리 이야기와 상품의 차이\n' +
+'3. 끝: 문의 방법 한 줄\n\n' +
+'조건: 전체 5~7줄, 이모지 2개 이내, 과장 없이.\n' +
+'해시태그는 5개만 (지역·업종·상품 키워드: ' + v('area') + ' 참고).';
+
+    document.getElementById('p7').value =
+'우리 회사 대표 상품 소개글을 써 주세요. 홈페이지와 블로그에 올릴 글입니다.\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 상품 이름: ' + v('pname2') + '\n' +
+'- 특징 3가지: ' + v('feat') + '\n' +
+'- 이런 분께 추천: ' + v('for') + '\n' +
+'- 가격·주문 방법: ' + v('order') + '\n' +
+'- 우리 회사 한 문장: ' + sen + '\n\n' +
+'아래 순서로 써 주세요:\n' +
+'1. 상품 제목과 한 줄 요약\n' +
+'2. 특징 3가지 (소제목 + 설명 2문장씩)\n' +
+'3. 이런 분께 추천\n' +
+'4. 주문 방법\n\n' +
+'조건: 제목과 소제목은 해요체 대신 명사형으로 끝내기 (예: "국산 콩 100% 사용"), 과장 표현 없이, 50~60대 고객도 읽기 쉽게.\n' +
+'마지막에 인스타그램용 3줄 짧은 버전도 같이 주세요.';
+
+    document.getElementById('p8').value =
+'우리 회사 블로그와 홈페이지에 올릴 대표 칼럼 1편을 써 주세요.\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 하는 일: ' + v('what') + '\n' +
+'- 칼럼 주제: ' + v('topic') + '\n' +
+'- 기억에 남는 일: ' + v('episode') + '\n' +
+phil + '\n\n' +
+'조건:\n' +
+'1. 대표가 직접 쓰는 1인칭, 정중한 합니다체\n' +
+'2. 1,000~1,500자, 소제목 2~3개\n' +
+'3. 흐름: 나의 경험 → 깨달은 점 → 고객에게 도움이 되는 정보 하나 → 우리의 약속\n' +
+'4. 광고 문구처럼 쓰지 말고 이야기하듯이\n' +
+'5. 끝에 문의 방법 한 줄: ' + v('contact') + '\n' +
+'6. 제목 후보 3개도 같이';
+
+    document.getElementById('p9').value =
+'방금 쓴 칼럼을 아래처럼 나눠 주세요. 칼럼에 없는 내용은 지어내지 마세요.\n\n' +
+'1. ' + v('ch') + ' 게시물 3개: 각각 5줄 이내, 첫 줄은 궁금해지는 문장, 해시태그 5개씩\n' +
+'2. 카카오톡 채널 소식 1개: 3~4줄, 단골 고객에게 안부 전하듯이\n' +
+'3. 스레드 글 1개: 500자 이내, 대표가 혼잣말하듯 솔직하게\n\n' +
+'모든 글 끝에 문의 방법 한 줄: ' + v('contact') + '\n' +
+'3개 게시물은 한 달 계획표 어느 날에 넣으면 좋을지도 알려 주세요.';
+
+    const greet = raw('greet'), prodtxt = raw('prodtxt');
+    document.getElementById('p10').value =
+'홈페이지에서 아래 부분만 바꿔 주세요. 나머지 디자인, 색, 섹션 순서는 그대로 두세요.\n\n' +
+'1. "회사 소개" 섹션 글을 아래 대표 인사말로 바꾸기\n' +
+(greet || '(대표 인사말 붙여 넣기)') + '\n\n' +
+'2. "상품 소개" 섹션 글을 아래 제품 소개글로 바꾸기 (제목과 소제목은 그대로 살리기)\n' +
+(prodtxt || '(제품 소개글 붙여 넣기)') + '\n\n' +
+'3. 문의 섹션과 맨 아래에 SNS 바로가기 버튼 추가: ' + v('sns') + '\n\n' +
+'모든 글자는 한국어로, 휴대폰에서도 잘 보이게.';
+
+    document.getElementById('p5').value =
+'앞으로 4주 동안 ' + v('ch') + '에 주 2회(' + v('days') + ') 올릴 게시물 주제 8개를 표로 만들어 주세요.\n\n' +
+'- 회사 이름: ' + v('name') + '\n' +
+'- 파는 것: ' + v('prod') + '\n' +
+'- 주요 고객: ' + v('cust') + '\n' +
+'- 우리 회사 한 문장: ' + sen + '\n' +
+'- 시작 날짜: ' + v('start') + '\n\n' +
+'조건:\n' +
+'- 스토리 · 고객 후기 · 꿀팁 3종류를 돌아가며\n' +
+'- 그중 1개는 대표 칼럼(주제: ' + v('topic') + ')으로\n' +
+'- 표 칸: 날짜 | 요일 | 종류 | 주제 | 사진 아이디어 | 첫 줄 문구\n' +
+'- 사진은 휴대폰으로 바로 찍을 수 있는 것으로\n' +
+'- 휴대폰 메모에 붙여 넣기 좋게 짧게';
+
+    const nm = raw('name');
+    document.getElementById('pv-name').textContent = raw('pname') || nm || '회사 이름 | 업종 키워드';
+    document.getElementById('pv-pic').textContent = (nm || '회').charAt(0);
+    document.getElementById('pv-bio').textContent = raw('bio') || '여기에 소개글이 들어갑니다.\n마지막 줄은 문의 방법으로.';
+    document.getElementById('pv-url').textContent = raw('url') || '홈페이지 주소';
+  };
+
+  const inputs = document.querySelectorAll('[data-f]');
+  inputs.forEach(function(el){
+    const k = el.dataset.f;
+    let saved = store.get('f-' + k);
+    if (saved === null) saved = store.prev(k);  // 5회 허브에서 쓴 회사 정보 이어받기
+    if (saved !== null && (el.tagName !== 'SELECT' || [].some.call(el.options, function(o){ return o.value === saved; }))) { el.value = saved; F[k] = saved; }
+    else if (el.tagName === 'SELECT') { F[k] = el.value; }
+    el.classList.toggle('filled', !!(el.value && el.tagName !== 'SELECT'));
+    el.addEventListener('input', function(){
+      F[k] = el.value;
+      store.set('f-' + k, el.value);
+      inputs.forEach(function(o){
+        if (o !== el && o.dataset.f === k) o.value = el.value;
+        if (o.dataset.f === k && o.tagName !== 'SELECT') o.classList.toggle('filled', !!el.value);
+      });
+      render();
+    });
+  });
+  render();
+
+  const pad = document.getElementById('padlet');
+  if (/^https:\/\/padlet\.com\//.test(pad.dataset.src)) {
+    const fr = document.createElement('iframe');
+    fr.src = pad.dataset.src;
+    fr.title = '우리 반 SNS 갤러리';
+    fr.allow = 'camera;microphone;geolocation;display-capture;clipboard-write';
+    pad.innerHTML = '';
+    pad.appendChild(fr);
+    const open = document.getElementById('padlet-open');
+    open.href = pad.dataset.open || pad.dataset.src;
+    open.hidden = false;
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    const label = btn.textContent;
+    btn.addEventListener('click', function(){
+      const ta = document.getElementById(btn.dataset.for);
+      const done = function(){
+        btn.textContent = '복사됨';
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = label; btn.classList.remove('ok'); }, 1800);
+      };
+      const fallback = function(){
+        ta.focus(); ta.select();
+        try { if (document.execCommand('copy')) { done(); return; } } catch(e){}
+        btn.textContent = '선택됨 · Ctrl+C';
+        setTimeout(function(){ btn.textContent = label; }, 2500);
+      };
+      try { navigator.clipboard.writeText(ta.value).then(done, fallback); } catch(e){ fallback(); }
+    });
+  });
+}
+</script>
+</body>
+</html>
