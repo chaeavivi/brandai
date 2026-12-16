@@ -109,6 +109,15 @@ textarea[readonly]{background:var(--panel);border-style:dashed}
 .phone .bio{font-size:15px;line-height:1.55;white-space:pre-line;margin:6px 0}
 .phone .lnk{font-size:15px;font-weight:700;color:var(--blue);word-break:break-all;margin:0}
 .phone .pbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pvtabs{display:flex;gap:8px;margin-bottom:12px}
+.pvtabs button{font:700 15px "Noto Sans KR",sans-serif;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pvtabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.phone.th .trow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.phone.th .tn{font-weight:900;font-size:22px;margin:0;line-height:1.25}
+.phone.th .tid{font-size:15px;margin:2px 0 0}
+.phone.th .tf{font-size:14px;color:var(--sub);margin:8px 0 0}
+.phone.th .pic{width:60px;height:60px;font-size:22px}
+.phone.th .pbtn span{background:var(--bg);border:1.5px solid var(--line)}
 .phone .pbtn span{background:var(--chip);border-radius:8px;text-align:center;font-size:14px;font-weight:700;padding:6px}
 .padlet{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);min-height:200px;display:grid;place-items:center}
 .padlet iframe{width:100%;height:680px;border:0;display:block}
@@ -245,6 +254,7 @@ details p{margin:4px 0 14px;color:var(--sub)}
         <div class="fields" style="margin-top:14px">
           <label>오늘 집중할 채널<select data-f="ch"><option value="인스타그램">인스타그램</option><option value="네이버 블로그">네이버 블로그</option><option value="네이버 플레이스">네이버 플레이스</option><option value="스레드">스레드</option></select></label>
         </div>
+        <p class="note" style="margin-top:10px">스레드를 고르셨다면 4단계 뒤 <a href="#threads">스레드 기획 노트</a>에서 주제·말투·2주 운영표까지 정리합니다.</p>
       </div>
     </div>
     <div class="links"><a class="btn go" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기</a></div>
@@ -330,23 +340,27 @@ details p{margin:4px 0 14px;color:var(--sub)}
           <li>공개 프로필로 시작</li>
           <li>프로필 → <b>프로필 편집</b> → 소개: 3단계 소개글 붙여 넣기</li>
           <li><b>링크</b> → 5회 홈페이지 주소</li>
-          <li>첫 글: 오늘 수업 온 이유를 한두 줄로 올려 보기</li>
+          <li>첫 글: 우리 회사 소개 2~3줄 올려 보기 (하는 일 + 고객에게 하는 약속, 3단계 한 문장 활용)</li>
         </ol>
         <p class="note" style="margin-top:12px">인스타그램을 먼저 정리하면 스레드 프로필도 같이 맞춰집니다.</p>
+        <div class="links" style="margin-top:12px"><a class="btn go" href="#threads">스레드 기획 노트로 가기</a></div>
       </div>
     </div>
     <div class="grid" style="margin-top:22px">
       <div class="card">
-        <h3>④ 내 프로필 미리 보기</h3>
+        <h3>④ 내 프로필 미리 보기 · 인스타그램 / 스레드</h3>
         <p class="note">칸을 채우면 오른쪽 화면이 바뀜 · 실제 프로필에 넣기 전에 확인</p>
         <div class="fields">
           <label>이름 칸 (회사명 + 업종 키워드)<input data-f="pname" placeholder="예: 한빛식품 | 전통 장"></label>
           <label>고른 소개글 붙여 넣기<textarea data-f="bio" placeholder="ChatGPT에서 고른 소개글 붙여 넣기"></textarea></label>
           <label>링크 (5회 홈페이지 주소)<input data-f="url" inputmode="url" placeholder="예: hanbit.lovable.app"></label>
+          <label>스레드 · 인스타그램 아이디<input data-f="igid" placeholder="예: hanbit_jang"></label>
+          <label>스레드 소개 (비우면 위 소개글 사용)<textarea data-f="tbio" placeholder="예: 3대째 장 담그는 대표의 이야기. 콩 삶는 새벽부터 장독대까지."></textarea></label>
         </div>
       </div>
-      <div style="display:grid;place-items:center">
-        <div class="phone" aria-label="프로필 미리 보기">
+      <div style="display:grid;place-items:center;align-content:center">
+        <div class="pvtabs" role="group" aria-label="미리 보기 채널"><button type="button" data-pv="ig" aria-pressed="true">인스타그램</button><button type="button" data-pv="th" aria-pressed="false">스레드</button></div>
+        <div class="phone" id="pv-ig" aria-label="인스타그램 프로필 미리 보기">
           <div class="row">
             <div class="pic" id="pv-pic">한</div>
             <div class="nums"><span><b>8</b>게시물</span><span><b>50</b>고객</span><span><b>12</b>팔로잉</span></div>
@@ -357,6 +371,16 @@ details p{margin:4px 0 14px;color:var(--sub)}
           <p class="lnk" id="pv-url"></p>
           <div class="pbtn"><span>메시지</span><span>연락처</span></div>
         </div>
+        <div class="phone th" id="pv-th" aria-label="스레드 프로필 미리 보기" hidden>
+          <div class="trow">
+            <div><p class="tn" id="pt-name"></p><p class="tid" id="pt-id"></p></div>
+            <div class="pic" id="pt-pic">한</div>
+          </div>
+          <p class="bio" id="pt-bio"></p>
+          <p class="lnk" id="pt-url"></p>
+          <p class="tf">팔로워 50명</p>
+          <div class="pbtn"><span>프로필 편집</span><span>프로필 공유</span></div>
+        </div>
       </div>
     </div>
     <details style="margin-top:22px"><summary>선택 · 문의 DM 자주 묻는 질문 만들기</summary>
@@ -366,6 +390,87 @@ details p{margin:4px 0 14px;color:var(--sub)}
         <textarea id="p3" readonly style="min-height:200px"></textarea>
       </div>
     </details>
+  </div>
+</section>
+
+<section class="step band" id="threads">
+  <div class="wrap">
+    <h2>스레드 기획 노트 · 스레드를 주력으로 고른 분</h2>
+    <p class="when">4단계 프로필 정리 뒤 · 5~8단계 프롬프트도 주력 채널 '스레드'로 바뀌어 나옵니다</p>
+
+    <h3 style="margin-top:18px">A. 스레드는 이렇게 다릅니다</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>기준</th><th>인스타그램·블로그</th><th>스레드</th></tr></thead>
+        <tbody>
+          <tr><th>중심</th><td>사진·긴 정보글</td><td><b>짧은 글</b> · 사진은 선택</td></tr>
+          <tr><th>말하는 사람</th><td>회사 계정의 공식 말투</td><td><b>대표님 1인칭</b> · 내 경험과 생각</td></tr>
+          <tr><th>한 편의 끝</th><td>올리면 끝</td><td><b>댓글에 답글</b>까지가 한 편</td></tr>
+          <tr><th>올리는 주기</th><td>주 2회</td><td><b>하루 1개</b> · 3~5줄</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3>B. 기획 칸 채우기</h3>
+        <p class="note">1·3단계에서 쓴 회사 정보와 한 문장은 자동으로 들어갑니다</p>
+        <div class="fields">
+          <label>스레드에서 나는 이런 사람<input data-f="th_who" placeholder="예: 3대째 장 담그는 50대 대표"></label>
+          <label>누구에게 말하나요<input data-f="th_for" placeholder="예: 집밥 차리는 40~50대, 반찬가게 사장님"></label>
+          <label>주제 기둥 ① 내 일의 전문 지식<input data-f="th_p1" placeholder="예: 장 고르는 법, 보관법, 제철 재료"></label>
+          <label>주제 기둥 ② 일하는 하루·비하인드<input data-f="th_p2" placeholder="예: 콩 삶는 새벽, 항아리 관리, 실패담"></label>
+          <label>주제 기둥 ③ 고객 이야기·내 생각<input data-f="th_p3" placeholder="예: 단골 후기, 좋은 장에 대한 소신"></label>
+          <label>말투<select data-f="th_tone"><option value="존댓말(~요)로 다정하게">존댓말(~요)로 다정하게</option><option value="존댓말(~습니다)로 차분하게">존댓말(~습니다)로 차분하게</option><option value="혼잣말 반말로 솔직하게">혼잣말 반말로 솔직하게</option></select></label>
+          <label>쓰지 않을 이야기<input data-f="th_no" placeholder="예: 정치, 경쟁사 비교, 가격 할인 홍보"></label>
+          <label>올릴 시간<select data-f="th_time"><option value="아침 7~8시 출근길">아침 7~8시 출근길</option><option value="점심 12~1시">점심 12~1시</option><option value="저녁 9~10시">저녁 9~10시</option></select></label>
+          <label>3개월 목표<input data-f="th_goal" placeholder="예: 팔로워 300명, 문의 DM 월 5건"></label>
+        </div>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 스레드 기획서 프롬프트</strong><button class="btn go copy" data-for="p11">복사하기</button></div>
+          <textarea id="p11" readonly style="min-height:420px"></textarea>
+        </div>
+        <div class="tip"><b>받으면 이렇게.</b> 글감 15개 중 바로 쓸 수 있는 것에 ✔, 2주 운영표는 휴대폰 메모에 붙여 넣기.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">C. 글 유형 5가지 · 돌아가며 쓰기</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>유형</th><th>첫 줄 예시</th><th>이럴 때</th></tr></thead>
+        <tbody>
+          <tr><th>① 경험담</th><td>"장 담근 지 20년, 제일 크게 망한 날"</td><td>믿음을 쌓을 때</td></tr>
+          <tr><th>② 꿀팁 목록</th><td>"된장 오래 두고 먹는 법 3가지"</td><td>저장·공유를 부를 때</td></tr>
+          <tr><th>③ 질문</th><td>"여러분 집 된장은 냉장고에 넣나요?"</td><td>댓글 대화를 열 때</td></tr>
+          <tr><th>④ 비하인드</th><td>"오늘 새벽 5시, 콩 삶는 날"</td><td>일하는 모습을 보여 줄 때</td></tr>
+          <tr><th>⑤ 내 생각</th><td>"비싼 된장이 꼭 좋은 된장은 아닙니다"</td><td>대표님 소신을 알릴 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3>D. 첫 주 글 5개 받기</h3>
+        <p>B 칸을 채우면 오른쪽 프롬프트가 유형별 글 5개를 한 번에 요청합니다. 오늘 1개를 바로 올리고, 나머지 4개는 임시저장합니다.</p>
+        <h3 style="margin-top:18px">E. 하루 15분 루틴</h3>
+        <ul class="chk">
+          <li><label><input type="checkbox" data-k="t1"><span>정한 시간에 글 1개 올리기</span></label></li>
+          <li><label><input type="checkbox" data-k="t2"><span>내 글에 달린 댓글에 모두 답글</span></label></li>
+          <li><label><input type="checkbox" data-k="t3"><span>같은 업종·지역 계정 3곳에 진심 댓글</span></label></li>
+          <li><label><input type="checkbox" data-k="t4"><span>반응 좋았던 글은 메모 → 다음 주 비슷한 주제로</span></label></li>
+        </ul>
+        <p class="note" style="margin-top:10px">숫자는 2주 뒤에 봅니다. 처음 2주는 꾸준히 올리는 것만 목표로.</p>
+      </div>
+      <div>
+        <div class="prompt" style="margin-top:0">
+          <div class="ph"><strong>완성된 첫 주 글 5개 프롬프트</strong><button class="btn go copy" data-for="p12">복사하기</button></div>
+          <textarea id="p12" readonly style="min-height:360px"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="links"><a class="btn go" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기</a></div>
   </div>
 </section>
 
@@ -736,6 +841,40 @@ phil + '\n\n' +
     document.getElementById('pv-pic').textContent = (nm || '회').charAt(0);
     document.getElementById('pv-bio').textContent = raw('bio') || '여기에 소개글이 들어갑니다.\n마지막 줄은 문의 방법으로.';
     document.getElementById('pv-url').textContent = raw('url') || '홈페이지 주소';
+    document.getElementById('pt-name').textContent = raw('th_who') ? (nm || '회사 이름') + ' 대표' : (raw('pname') || nm || '회사 이름 | 업종 키워드');
+    document.getElementById('pt-id').textContent = raw('igid') ? '@' + raw('igid').replace(/^@/, '') : '@인스타그램_아이디';
+    document.getElementById('pt-pic').textContent = (nm || '회').charAt(0);
+    document.getElementById('pt-bio').textContent = raw('tbio') || raw('bio') || '스레드 소개글이 들어갑니다.\n2~3줄이면 충분합니다.';
+    document.getElementById('pt-url').textContent = raw('url') || '홈페이지 주소';
+
+    const thBase =
+'- 회사: ' + v('name') + ' (' + v('prod') + ')\n' +
+'- 우리 회사 한 문장: ' + sen + '\n' +
+'- 스레드에서 나는: ' + v('th_who') + '\n' +
+'- 말하는 대상: ' + v('th_for') + '\n' +
+'- 주제 기둥: ① ' + v('th_p1') + ' / ② ' + v('th_p2') + ' / ③ ' + v('th_p3') + '\n' +
+'- 말투: ' + v('th_tone') + '\n' +
+'- 쓰지 않을 이야기: ' + v('th_no') + '\n';
+    document.getElementById('p11').value =
+'우리 회사 대표 스레드(Threads) 계정 운영 기획서를 만들어 주세요.\n\n' + thBase +
+'- 올릴 시간: ' + v('th_time') + '\n' +
+'- 3개월 목표: ' + v('th_goal') + '\n\n' +
+'만들어 줄 것:\n' +
+'1. 프로필 소개글 2안 (각 2줄, 마지막에 홈페이지로 이어지는 한 마디)\n' +
+'2. 주제 기둥별 글감 5개씩, 총 15개 표 (기둥 / 글 유형 / 첫 줄 예시)\n' +
+'   글 유형: 경험담 · 꿀팁 목록 · 질문 · 비하인드 · 내 생각\n' +
+'3. 2주 운영표 (하루 1개, 날짜 / 기둥 / 유형 / 첫 줄)\n' +
+'4. 이 목표를 위해 2주 뒤에 볼 숫자 2가지와 그때 바꿀 점\n\n' +
+'50~60대 대표가 혼자 운영한다고 생각하고 쉽고 짧게 써 주세요.';
+    document.getElementById('p12').value =
+'우리 회사 대표 스레드(Threads)에 올릴 첫 주 글 5개를 써 주세요.\n\n' + thBase + '\n' +
+'글 유형 하나씩: 1 경험담 / 2 꿀팁 목록 / 3 질문 / 4 비하인드 / 5 내 생각\n\n' +
+'조건:\n' +
+'- 각 3~5줄, 첫 줄은 스크롤을 멈추게 하는 한 문장\n' +
+'- 대표가 직접 말하듯, 광고 문구와 과장 없이\n' +
+'- 이모지는 1개 이내, 해시태그 대신 주제 태그 1개\n' +
+'- 3번 질문 글은 댓글을 달고 싶게, 나머지는 마지막 줄에 가벼운 질문 하나\n' +
+'- 판매 권유는 5개 중 1개만, 그것도 한 줄로';
   };
 
   const inputs = document.querySelectorAll('[data-f]');
@@ -757,6 +896,16 @@ phil + '\n\n' +
     });
   });
   render();
+
+  const pvBtns = document.querySelectorAll('[data-pv]');
+  const showPv = function(w){
+    document.getElementById('pv-ig').hidden = w !== 'ig';
+    document.getElementById('pv-th').hidden = w !== 'th';
+    pvBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.pv === w ? 'true' : 'false'); });
+  };
+  pvBtns.forEach(function(b){ b.addEventListener('click', function(){ showPv(b.dataset.pv); }); });
+  if (F.ch === '스레드') showPv('th');
+  document.querySelectorAll('select[data-f="ch"]').forEach(function(sel){ sel.addEventListener('change', function(){ showPv(sel.value === '스레드' ? 'th' : 'ig'); }); });
 
   const pad = document.getElementById('padlet');
   if (/^https:\/\/padlet\.com\//.test(pad.dataset.src)) {
