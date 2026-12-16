@@ -55,6 +55,8 @@ a{color:var(--blue)}
 .step h2{font-weight:900;font-size:clamp(26px,3.4vw,34px);line-height:1.2;margin:0 0 6px}
 .step .when{font-weight:700;color:var(--blue);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(min-width:1000px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:861px) and (max-width:999px){.grid.g3>:nth-child(3){grid-column:1/-1}}
 .card{background:var(--panel);border-radius:14px;padding:20px}
 .card h3{margin:0 0 10px;font-size:20px}
 .card p{margin:0 0 10px}
@@ -300,7 +302,7 @@ details p{margin:4px 0 14px;color:var(--sub)}
   <div class="wrap">
     <h2>4단계. 프로필 정리·홈페이지 연결</h2>
     <p class="when">14:30 – 15:10 · 휴대폰으로 직접 하기</p>
-    <div class="grid">
+    <div class="grid g3">
       <div class="card">
         <h3>인스타그램</h3>
         <ol class="do">
@@ -703,7 +705,7 @@ phil + '\n\n' +
 '방금 쓴 칼럼을 아래처럼 나눠 주세요. 칼럼에 없는 내용은 지어내지 마세요.\n\n' +
 '1. ' + v('ch') + ' 게시물 3개: 각각 5줄 이내, 첫 줄은 궁금해지는 문장, ' + (raw('ch') === '스레드' ? '주제 태그 1개씩' : '해시태그 5개씩') + '\n' +
 '2. 카카오톡 채널 소식 1개: 3~4줄, 단골 고객에게 안부 전하듯이\n' +
-'3. 스레드 글 1개: 500자 이내, 대표가 혼잣말하듯 솔직하게\n\n' +
+(raw('ch') === '스레드' ? '' : '3. 스레드 글 1개: 500자 이내, 대표가 혼잣말하듯 솔직하게\n') + '\n' +
 '모든 글 끝에 문의 방법 한 줄: ' + v('contact') + '\n' +
 '3개 게시물은 한 달 계획표 어느 날에 넣으면 좋을지도 알려 주세요.';
 
