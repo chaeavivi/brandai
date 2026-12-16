@@ -153,7 +153,7 @@ details p{margin:4px 0 14px;color:var(--sub)}
       <a class="stop" href="#step1"><span class="t">13:00</span><span class="n">1단계</span><span class="h">지난 수업 결과물 꺼내기</span><span class="tool">ChatGPT · 사진첩</span></a>
       <a class="stop" href="#step2"><span class="t">13:20</span><span class="n">2단계</span><span class="h">주력 채널 1개 고르기</span><span class="tool">미니 강의 · ChatGPT</span></a>
       <a class="stop" href="#step3"><span class="t">13:40</span><span class="n">3단계</span><span class="h">대표 철학과 한 문장</span><span class="tool">워크시트 · ChatGPT</span></a>
-      <a class="stop" href="#step4"><span class="t">14:30</span><span class="n">4단계</span><span class="h">프로필 정리·홈페이지 연결</span><span class="tool">인스타그램 · 블로그</span></a>
+      <a class="stop" href="#step4"><span class="t">14:30</span><span class="n">4단계</span><span class="h">프로필 정리·홈페이지 연결</span><span class="tool">인스타 · 블로그 · 스레드</span></a>
       <a class="stop" href="#step5"><span class="t">15:10</span><span class="n">5단계</span><span class="h">제품 소개글 쓰기</span><span class="tool">ChatGPT · 홈페이지</span></a>
       <a class="stop" href="#step6"><span class="t">15:40</span><span class="n">6단계</span><span class="h">AI로 첫 게시물 올리기</span><span class="tool">ChatGPT · 인스타그램</span></a>
       <a class="stop" href="#step7"><span class="t">16:10</span><span class="n">7단계</span><span class="h">대표 칼럼 1편 쓰기</span><span class="tool">ChatGPT · 블로그</span></a>
@@ -222,6 +222,7 @@ details p{margin:4px 0 14px;color:var(--sub)}
           <tr><th>인스타그램</th><td>사진으로 보여 줄 게 많은 회사<br>(식품·인테리어·뷰티·공방)</td><td>피드·릴스·해시태그 둘러보기</td><td>사진 게시물, 짧은 영상</td></tr>
           <tr><th>네이버 블로그</th><td>설명이 필요한 서비스<br>(세무·교육·병원·B2B)</td><td>네이버 검색</td><td>긴 정보글, 후기글</td></tr>
           <tr><th>네이버 플레이스</th><td>손님이 찾아오는 매장<br>(식당·필라테스·부동산)</td><td>네이버 지도·"근처" 검색</td><td>매장 사진, 소식, 리뷰 답글</td></tr>
+          <tr><th>스레드</th><td>대표님 생각과 일하는 모습을 말로 전하는 회사<br>(강의·컨설팅·공방·1인 기업)</td><td>스레드 피드 추천, 인스타 프로필 연결</td><td>짧은 글, 댓글 대화</td></tr>
         </tbody>
       </table>
     </div>
@@ -242,7 +243,7 @@ details p{margin:4px 0 14px;color:var(--sub)}
           <textarea id="p1" readonly style="min-height:230px"></textarea>
         </div>
         <div class="fields" style="margin-top:14px">
-          <label>오늘 집중할 채널<select data-f="ch"><option value="인스타그램">인스타그램</option><option value="네이버 블로그">네이버 블로그</option><option value="네이버 플레이스">네이버 플레이스</option></select></label>
+          <label>오늘 집중할 채널<select data-f="ch"><option value="인스타그램">인스타그램</option><option value="네이버 블로그">네이버 블로그</option><option value="네이버 플레이스">네이버 플레이스</option><option value="스레드">스레드</option></select></label>
         </div>
       </div>
     </div>
@@ -321,6 +322,17 @@ details p{margin:4px 0 14px;color:var(--sub)}
           <li>소개글 끝에 홈페이지 주소 한 줄 넣고 저장</li>
         </ol>
         <p class="note" style="margin-top:12px">인스타 비밀번호를 모르면 오늘은 블로그로 진행합니다.</p>
+      </div>
+      <div class="card">
+        <h3>스레드</h3>
+        <ol class="do">
+          <li>Threads 앱 설치 → <b>인스타그램 계정으로 로그인</b> (프로필 사진·이름을 그대로 가져옴)</li>
+          <li>공개 프로필로 시작</li>
+          <li>프로필 → <b>프로필 편집</b> → 소개: 3단계 소개글 붙여 넣기</li>
+          <li><b>링크</b> → 5회 홈페이지 주소</li>
+          <li>첫 글: 오늘 수업 온 이유를 한두 줄로 올려 보기</li>
+        </ol>
+        <p class="note" style="margin-top:12px">인스타그램을 먼저 정리하면 스레드 프로필도 같이 맞춰집니다.</p>
       </div>
     </div>
     <div class="grid" style="margin-top:22px">
@@ -409,6 +421,7 @@ details p{margin:4px 0 14px;color:var(--sub)}
             <li>ChatGPT 입력창 <b>+</b> → 사진 첨부 → 프롬프트 붙여 넣기</li>
             <li>받은 글이 어색하면 "더 짧게", "말투를 친근하게"처럼 한 번만 고치기</li>
             <li>인스타 <b>+</b> → 사진 → 글 붙여 넣기 → <b>공유</b> (망설여지면 임시저장)</li>
+            <li>스레드는 아래 <b>새 스레드</b> 버튼 → 글 붙여 넣기 → 사진은 선택 → <b>게시</b></li>
           </ol>
         </div>
       </div>
@@ -593,10 +606,10 @@ details p{margin:4px 0 14px;color:var(--sub)}
     document.getElementById('p1').value =
 '우리 회사는 ' + v('prod') + '을(를) 파는 ' + v('name') + '이고, 주요 고객은 ' + v('cust') + '입니다.\n' +
 '지금 쓰는 SNS: ' + (raw('now') || '거의 없음') + '\n\n' +
-'인스타그램·네이버 블로그·네이버 플레이스 중에서 처음 3개월 동안 집중할 채널 1개를 골라 주세요.\n' +
+'인스타그램·네이버 블로그·네이버 플레이스·스레드 중에서 처음 3개월 동안 집중할 채널 1개를 골라 주세요.\n' +
 '- 고른 이유 3가지\n' +
 '- 그 채널에서 우리 회사가 일주일에 할 일 3가지\n' +
-'- 나머지 두 채널은 언제부터 시작하면 좋을지 한 줄\n\n' +
+'- 나머지 세 채널은 언제부터 시작하면 좋을지 한 줄\n\n' +
 '50~60대 대표가 혼자 운영한다고 생각하고 쉽고 짧게 알려 주세요.';
 
     const sen = v('tgt') + '에게 ' + v('val') + '을(를) 전하는 ' + v('role');
@@ -649,8 +662,11 @@ phil + '\n\n' +
 '1. 첫 줄: 고객의 고민으로 시선 끌기\n' +
 '2. 중간: 우리 이야기와 상품의 차이\n' +
 '3. 끝: 문의 방법 한 줄\n\n' +
-'조건: 전체 5~7줄, 이모지 2개 이내, 과장 없이.\n' +
-'해시태그는 5개만 (지역·업종·상품 키워드: ' + v('area') + ' 참고).';
+(raw('ch') === '스레드'
+  ? '조건: 500자 이내, 대표가 직접 말하듯 솔직하게, 이모지 1개 이내, 과장 없이.\n' +
+    '해시태그 대신 주제 태그 1개만 (' + v('area') + ' 참고). 마지막 줄은 댓글을 부르는 질문으로.'
+  : '조건: 전체 5~7줄, 이모지 2개 이내, 과장 없이.\n' +
+    '해시태그는 5개만 (지역·업종·상품 키워드: ' + v('area') + ' 참고).');
 
     document.getElementById('p7').value =
 '우리 회사 대표 상품 소개글을 써 주세요. 홈페이지와 블로그에 올릴 글입니다.\n\n' +
@@ -685,7 +701,7 @@ phil + '\n\n' +
 
     document.getElementById('p9').value =
 '방금 쓴 칼럼을 아래처럼 나눠 주세요. 칼럼에 없는 내용은 지어내지 마세요.\n\n' +
-'1. ' + v('ch') + ' 게시물 3개: 각각 5줄 이내, 첫 줄은 궁금해지는 문장, 해시태그 5개씩\n' +
+'1. ' + v('ch') + ' 게시물 3개: 각각 5줄 이내, 첫 줄은 궁금해지는 문장, ' + (raw('ch') === '스레드' ? '주제 태그 1개씩' : '해시태그 5개씩') + '\n' +
 '2. 카카오톡 채널 소식 1개: 3~4줄, 단골 고객에게 안부 전하듯이\n' +
 '3. 스레드 글 1개: 500자 이내, 대표가 혼잣말하듯 솔직하게\n\n' +
 '모든 글 끝에 문의 방법 한 줄: ' + v('contact') + '\n' +
