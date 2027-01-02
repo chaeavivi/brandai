@@ -34,8 +34,13 @@ footer{max-width:1120px;margin:10px auto 0;padding:26px 20px 70px;text-align:cen
 <footer><h2>네 곳에 모두 답했다면</h2><p>아래 시트에서 내 브랜드 탭을 열고, 손님이 쓴 말을 그대로 옮겨 적으세요.</p><span id="sh"></span>
 <small>이름은 묻지 않습니다. 이름, 연락처는 쓰지 마세요.<br>화면 이미지는 각 브랜드 사이트의 첫 화면이며 수업용으로만 씁니다.</small></footer>
 <script>
-/* 구글 폼을 만든 뒤 스크립트가 알려 준 주소를 여기에 넣습니다 */
-const FORM={bareum:'',alcskip:'',ttaegwang:'',teumkong:'',stampair:''}, SHEET='';
+/* 구글 폼과 응답 시트 주소 */
+const FORM={bareum:'https://docs.google.com/forms/d/e/1FAIpQLSe-mBG6p26DB1a262JeTaVNA9-whVbTCuzNUicccsGwg3DC-w/viewform',
+alcskip:'https://docs.google.com/forms/d/e/1FAIpQLScBIFs__K7QhvnF0KFSvDYGQ53EBc3reYrqzjlRjQ0trvhSjw/viewform',
+ttaegwang:'https://docs.google.com/forms/d/e/1FAIpQLScnDrKrYsa4xx3MBMBo5Wu0P0qiREzJMWAC-HmM2eRY9lbb0w/viewform',
+teumkong:'https://docs.google.com/forms/d/e/1FAIpQLSfLubCMIY2JwFlUjtlen1zerny_etrLq4zC6MIyGFj_G6068Q/viewform',
+stampair:'https://docs.google.com/forms/d/e/1FAIpQLScE2W86f9ptINU05ZfE3xJChitEfPBf-FTNfzPFzXxoLkdn9A/viewform'},
+SHEET='https://docs.google.com/spreadsheets/d/1gXhvm-AimFTxgYnmZUsEFoLjaEoUM5vZ7cB-DAdlTTQ/edit';
 const B=[['bareum','바름','협찬 없이 진짜 써 본 리뷰만 모으는 화장품 앱','후기를 믿고 화장품을 샀다가 실패한 적 있나요?','https://bareumi.mycafe24.com/landing/'],
 ['alcskip','ALCskip','무알코올 음료를 자리와 안주에 맞게 골라 주는 사이트','술자리에서 술 대신 마실 게 마땅치 않았던 적 있나요?','https://kkukileon305.mycafe24.com/'],
 ['ttaegwang','때빼고 광내고','역 이름으로 주변 사우나를 찾는 서비스','사우나에 가려다 만 적 있나요?','https://ttaegwang26.mycafe24.com/landing/'],
