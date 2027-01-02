@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>다섯 브랜드의 첫 손님 | 수업용 설문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--mint:#00c78c;--mint-t:#00764f;--mint-s:#e0f8ef;--ink:#141414;--mut:#555a58;--line:#dfe2e0;--band:#454545;--ttl:"Black Han Sans","Pretendard Variable",sans-serif}
+*{box-sizing:border-box;margin:0}body{font:17px/1.65 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);background:#fff;word-break:keep-all}
+.band{height:18px;background:var(--band);position:relative}.band span{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--band);color:#fff;font-size:15px;padding:7px 30px 9px;border-radius:0 0 18px 18px;white-space:nowrap}
+header{text-align:center;padding:84px 20px 44px;max-width:900px;margin:auto}h1{font:400 clamp(38px,7vw,68px)/1.18 var(--ttl);letter-spacing:-.01em}
+header p{margin-top:16px;color:var(--mut);font-size:19px}
+.how{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin-top:26px;padding:0;list-style:none}.how li{display:flex;gap:9px;align-items:center;font-weight:650}.how b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--mint-s);color:var(--mint-t);font-size:15px}
+.me{position:sticky;top:0;z-index:5;background:#fff;border-block:1.5px solid var(--line)}.me div{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+label{font-weight:700}select{font:inherit;min-height:46px;padding:0 12px;border:1px solid #8b938f;border-radius:9px;background:#fff;color:var(--ink)}#cnt{margin-left:auto;font-weight:700;color:var(--mint-t)}
+main{max-width:1120px;margin:auto;padding:34px 20px 20px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
+article{grid-column:span 2;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}article:nth-child(-n+2){grid-column:span 3}
+article img{width:100%;aspect-ratio:16/9.6;object-fit:cover;object-position:top;display:block;border-bottom:1.5px solid var(--line)}
+.b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:6px}h2{font:400 28px/1.25 var(--ttl)}.b p{color:var(--mut)}.b .q{color:var(--ink);font-weight:650;margin-bottom:12px}
+.go{margin-top:auto;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--mint-t);color:#fff;font-weight:750;font-size:18px;text-decoration:none;border:2px solid var(--mint-t)}.go:hover{background:#005c3d}
+a.site{color:var(--mint-t);font-weight:650;font-size:16px;text-underline-offset:3px;padding:8px 0;align-self:flex-start}
+.done .go{background:var(--mint-s);color:var(--mint-t)}.mine{order:9}.mine img{filter:grayscale(1) opacity(.55)}.go.off{background:#eef0ef;border-color:#eef0ef;color:var(--mut)}
+:focus-visible{outline:3px solid #141414;outline-offset:3px}
+footer{max-width:1120px;margin:10px auto 0;padding:26px 20px 70px;text-align:center}footer h2{margin-bottom:6px}footer p{color:var(--mut);margin-bottom:16px}footer .go{display:inline-flex;padding:0 30px}footer small{display:block;margin-top:28px;color:var(--mut);font-size:15px}
+@media(max-width:860px){main{grid-template-columns:1fr}article,article:nth-child(-n+2){grid-column:auto}header{padding-top:70px}#cnt{margin-left:0}}
+</style></head><body>
+<div class="band"><span>1/4 고객의 말 모으기</span></div>
+<header><h1>다섯 브랜드의<br>첫 손님이 되어 주세요</h1><p>여러분이 만든 브랜드입니다. 오늘은 만든 사람 말고 손님으로 답합니다.</p>
+<ul class="how"><li><b>1</b>내 브랜드 고르기</li><li><b>2</b>나머지 네 곳에 답하기 (10분)</li><li><b>3</b>내 브랜드 답 읽기</li></ul></header>
+<div class="me"><div><label for="my">내 브랜드</label><select id="my"><option value="">골라 주세요</option></select><span id="cnt" aria-live="polite"></span></div></div>
+<main id="m"></main>
+<footer><h2>네 곳에 모두 답했다면</h2><p>아래 시트에서 내 브랜드 탭을 열고, 손님이 쓴 말을 그대로 옮겨 적으세요.</p><span id="sh"></span>
+<small>이름은 묻지 않습니다. 이름, 연락처는 쓰지 마세요.<br>화면 이미지는 각 브랜드 사이트의 첫 화면이며 수업용으로만 씁니다.</small></footer>
+<script>
+/* 구글 폼을 만든 뒤 스크립트가 알려 준 주소를 여기에 넣습니다 */
+const FORM={bareum:'',alcskip:'',ttaegwang:'',teumkong:'',stampair:''}, SHEET='';
+const B=[['bareum','바름','협찬 없이 진짜 써 본 리뷰만 모으는 화장품 앱','후기를 믿고 화장품을 샀다가 실패한 적 있나요?','https://bareumi.mycafe24.com/landing/'],
+['alcskip','ALCskip','무알코올 음료를 자리와 안주에 맞게 골라 주는 사이트','술자리에서 술 대신 마실 게 마땅치 않았던 적 있나요?','https://kkukileon305.mycafe24.com/'],
+['ttaegwang','때빼고 광내고','역 이름으로 주변 사우나를 찾는 서비스','사우나에 가려다 만 적 있나요?','https://ttaegwang26.mycafe24.com/landing/'],
+['teumkong','틈콩','매장의 빈 예약 시간을 근처 손님에게 할인으로 잇는 서비스','당일에 미용실이나 네일샵 예약을 못 잡은 적 있나요?','https://teumkong1.mycafe24.com/'],
+['stampair','STAMPAiR','QR로 도장을 모으고 단골을 관리하는 서비스','도장 쿠폰을 모으다 잃어버리거나 포기한 적 있나요?','https://stampair.myum6296.workers.dev/']];
+const K='ad-survey-v1';let S={my:'',done:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},$=s=>document.querySelector(s);
+B.forEach(b=>$('#my').add(new Option(b[1],b[0])));$('#my').value=S.my;
+function draw(){$('#m').innerHTML=B.map(([k,n,w,q,u])=>{const mine=S.my===k,d=S.done[k]&&!mine;
+ const btn=mine?'<span class="go off">내 브랜드라서 건너뜁니다</span>':!FORM[k]?'<span class="go off">설문 준비 중</span>':`<a class="go" data-k="${k}" href="${FORM[k]}" target="_blank" rel="noopener" aria-label="${n} ${d?'설문 다시 열기':'설문 참여하기'}">${d?'열어 봤어요 ✓':'설문 참여하기'}</a>`;
+ return `<article class="${d?'done':''} ${mine?'mine':''}"><img src="img/${k}.jpg" alt="${n} 사이트 첫 화면"><div class="b"><h2>${n}</h2><p>${w}</p><a class="site" href="${u}" target="_blank" rel="noopener">사이트 구경하기</a><p class="q">${q}</p>${btn}</div></article>`}).join('');
+ const t=B.filter(b=>b[0]!==S.my),c=t.filter(b=>S.done[b[0]]).length;$('#cnt').textContent=S.my?`${t.length}곳 중 ${c}곳 열어 봄`:'내 브랜드부터 골라 주세요'}
+$('#my').onchange=e=>{S.my=e.target.value;save();draw()};
+$('#m').onclick=e=>{const a=e.target.closest('a[data-k]');if(a){S.done[a.dataset.k]=1;save();setTimeout(draw,300)}};
+$('#sh').innerHTML=SHEET?`<a class="go" href="${SHEET}" target="_blank" rel="noopener">우리 브랜드 답 보러 가기</a>`:'<span class="go off">응답 시트 준비 중</span>';draw();
+</script></body></html>
