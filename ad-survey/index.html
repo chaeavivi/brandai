@@ -13,16 +13,18 @@ header p{margin-top:16px;color:var(--mut);font-size:19px}
 .how{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin-top:26px;padding:0;list-style:none}.how li{display:flex;gap:9px;align-items:center;font-weight:650}.how b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--mint-s);color:var(--mint-t);font-size:15px}
 .me{position:sticky;top:0;z-index:5;background:#fff;border-block:1.5px solid var(--line)}.me div{max-width:1120px;margin:auto;padding:12px 20px;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
 label{font-weight:700}select{font:inherit;min-height:46px;padding:0 12px;border:1px solid #8b938f;border-radius:9px;background:#fff;color:var(--ink)}#cnt{margin-left:auto;font-weight:700;color:var(--mint-t)}
-main{max-width:1120px;margin:auto;padding:34px 20px 20px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
-article{grid-column:span 2;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}article:nth-child(-n+2){grid-column:span 3}
+main{max-width:1120px;margin:auto;padding:34px 20px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+article{flex:0 0 calc((100% - 52px)/3);min-width:0;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 article img{width:100%;aspect-ratio:16/9.6;object-fit:cover;object-position:top;display:block;border-bottom:1.5px solid var(--line)}
-.b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:6px}h2{font:400 28px/1.25 var(--ttl)}.b p{color:var(--mut)}.b .q{color:var(--ink);font-weight:650;margin-bottom:12px}
+.b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:6px}h2{font:400 28px/1.25 var(--ttl)}.b p{color:var(--mut)}.b p{min-height:3.3em}.b .q{color:var(--ink);font-weight:650;margin-bottom:12px}
+@media(max-width:600px){.b p{min-height:0}}
 .go{margin-top:auto;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--mint-t);color:#fff;font-weight:750;font-size:18px;text-decoration:none;border:2px solid var(--mint-t)}.go:hover{background:#005c3d}
 a.site{color:var(--mint-t);font-weight:650;font-size:16px;text-underline-offset:3px;padding:8px 0;align-self:flex-start}
 .done .go{background:var(--mint-s);color:var(--mint-t)}.mine{order:9}.mine img{filter:grayscale(1) opacity(.55)}.go.off{background:#eef0ef;border-color:#eef0ef;color:var(--mut)}
 :focus-visible{outline:3px solid #141414;outline-offset:3px}
 footer{max-width:1120px;margin:10px auto 0;padding:26px 20px 70px;text-align:center}footer h2{margin-bottom:6px}footer p{color:var(--mut);margin-bottom:16px}footer .go{display:inline-flex;padding:0 30px}footer small{display:block;margin-top:28px;color:var(--mut);font-size:15px}
-@media(max-width:860px){main{grid-template-columns:1fr}article,article:nth-child(-n+2){grid-column:auto}header{padding-top:70px}#cnt{margin-left:0}}
+@media(max-width:860px){article{flex-basis:calc((100% - 26px)/2)}header{padding-top:70px}#cnt{margin-left:0}}
+@media(max-width:600px){article{flex-basis:100%}}
 </style></head><body>
 <div class="band"><span>1/4 고객의 말 모으기</span></div>
 <header><h1>다섯 브랜드의<br>첫 손님이 되어 주세요</h1><p>여러분이 만든 브랜드입니다. 오늘은 만든 사람 말고 손님으로 답합니다.</p>
